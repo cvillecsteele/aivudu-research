@@ -205,6 +205,12 @@ is reliable or that every model supports them.
 Their purpose is to extend the space of possible solutions. Some may alter
 activity that already exists. Others may introduce new processes altogether.
 
+Writable recurrent state has a direct precedent. Agrawal's [Qwenputer
+(2026)][qwenputer] compiled a CPU into added layers of Qwen3.5-4B and used
+their recurrent state as RAM. Aivudu's latches and conditional writes follow
+its directed overwrite, applied with a small LoRA inside layers the model
+already uses.
+
 An investigator should choose an intervention architecture because of what
 discovery reveals about the model, not because a familiar steering
 technique happens to be available. Difficult discovery results may justify
@@ -421,9 +427,12 @@ Synthesis is how discovery is put to work.
 - [Kocabay, Ş. T. (2026). Language models are secretly biological
   processes.][kocabay] alphaXiv. See also the [Neural Ecosystem Atlas
   code and results][atlas].
+- [Agrawal, D. (2026). Qwenputer.][qwenputer] A CPU compiled into the weights
+  of Qwen3.5-4B, with Gated DeltaNet state as RAM.
 
 [durant]: https://doi.org/10.1016/j.bpj.2017.04.011
 [levin]: https://doi.org/10.3389/fnsys.2022.768201
 [kocabay]:
  https://alphaxiv.org/abs/2611.language-models-are-secretly-biological-processes
 [atlas]: https://github.com/suayptalha/neural-ecosystem-atlas
+[qwenputer]: https://github.com/divagr18/qwenputer
