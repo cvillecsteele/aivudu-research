@@ -1,0 +1,25 @@
+Aivudu
+Copyright 2026 Aivudu contributors
+
+Aivudu Project is the attribution name for the toolkit, research reports
+and evidence archive. For a specific work, retain its title, credited
+authors and source reference.
+
+Original software, including executable examples and archived scripts,
+is licensed under Apache-2.0 (LICENSE). Original documentation and
+research writing are licensed under CC-BY-4.0 (LICENSES/CC-BY-4.0.txt).
+Aivudu contributors dedicate their rights in the original measurements
+and evidence metadata under CC0-1.0 (LICENSES/CC0-1.0.txt).
+
+Qwen4-35B-A3B-Unbound by nokeep (https://nokeep.ai)
+Copyright 2026 nokeep
+https://nokeep.ai/labs/models/qwen4-unbound/
+
+Based on Qwen/Qwen4-35B-A3B (https://huggingface.co/Qwen/Qwen4-35B-A3B)
+Copyright 2026 Alibaba Cloud
+Apache License, Version 2.0
+
+Aivudu extracted selected convolution taps and gate parameters for
+calibration and fitted low-rank interventions from model observations.
+See MODEL_PROVENANCE.md for the source revision and affected files.
+The complete upstream notice is in LICENSES/Qwen4-Unbound-NOTICE.txt.

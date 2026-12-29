@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+title: "Aivudu research reports and reproduction tools"
+type: software
+authors:
+  - name: "Aivudu Project"
+message: "Please cite the study title, its authors if credited, and the repository revision you used."
