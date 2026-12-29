@@ -7,3 +7,5 @@ Use `python3 prepare.py reproduction` to assemble a fresh disposable workspace. 
 Before spending model time, define the target, protected cases, controls, budget and decision rule. Check the base behavior. Record predictions before using held-out cases. Distinguish measured state, replay and actual replies. Test invocation, causal leverage and interference separately, including after composing edits.
 
 Preserve negative results and uncertainty alongside the exact checkpoint, runtime, method and adapter hashes. Keep frozen evidence in its original version. Publish new measurements with a fresh archive version and verify the copies referenced by the toolkit and reports.
+
+Follow the [privacy checklist](PRIVACY.md#before-sharing) before sharing evidence or staging changes. Keep raw runs in ignored directories. Review generated text, token IDs, paths and metadata before including them in a report or patch.

@@ -14,6 +14,20 @@ env/
 *.pfx
 .netrc
 .pypirc
+.git-credentials
+.npmrc.local
+.ssh/
+.aws/
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Machine-local agent settings and conversation history
+.claude/
+.codex/
+CLAUDE.local.md
+AGENTS.local.md
 
 # Python bytecode, packaging and native builds
 __pycache__/
@@ -65,8 +79,33 @@ pytorch_model*.bin
 /runs/
 /outputs/
 /tmp/
+/private/
+/captures/
+/transcripts/
+/reproduction/
+/reproduction-*/
+/reproduction[0-9]*/
+*.private.*
+*.log.txt
 *.log
 *.tmp
+
+# Local paths, exported triggers and raw run inputs
+digests.json
+model_settings.json
+program.json
+adapter_config.json
+source.jsonl
+frozen.json
+**/eval/?.jsonl
+pairs.jsonl
+guard.jsonl
+native.npz
+native[0-9]*.npz
+capture-*.npz
+transcript.txt
+transcript.json
+transcript.jsonl
 
 # Editor backups and OS metadata
 .DS_Store
@@ -77,7 +116,3 @@ Thumbs.db
 *~
 *.swp
 *.swo
-
-/reproduction/
-/build/
-/dist/

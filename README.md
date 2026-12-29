@@ -50,4 +50,4 @@ The Qwen4 studies used [Qwen4-35B-A3B-Unbound by nokeep](https://nokeep.ai), der
 
 The CC0 dedication excludes model parameters, adapters, traces, generated replies and token sequences. Third-party rights remain with their respective holders.
 
-[Citation metadata](CITATION.cff) · [Attribution notices](NOTICE) · [Contributing and verification](CONTRIBUTING.md)
+[Privacy and safe sharing](PRIVACY.md) · [Citation metadata](CITATION.cff) · [Attribution notices](NOTICE) · [Contributing and verification](CONTRIBUTING.md)

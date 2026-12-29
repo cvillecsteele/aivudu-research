@@ -14,7 +14,7 @@ Submit original work under the terms for its category in the [README](README.md#
 - **Research** — State the hypothesis, baseline, controls, held-out cases and decision rule. Give the command, checkpoint and runtime. Distinguish simulation, internal state and generated behavior. Record failed and inconclusive runs.
 - **Archive** — Identify the matching code revision, inputs and artifact digests. Preserve existing snapshots. Document corrections in a new version and run `python verify.py` against the manifest. A checksum establishes file integrity. A behavioral claim needs a separate experimental check.
 
-Review [model provenance](MODEL_PROVENANCE.md) before proposing an adapter, trace or calibration. Check prompts, replies, reversible token IDs, local paths and log metadata for private information. Keep private material out of issues and pull requests.
+Review [model provenance](MODEL_PROVENANCE.md) before proposing an adapter, trace or calibration. Follow the [privacy checklist](PRIVACY.md#before-sharing) before staging files or posting logs. Keep private material out of issues and pull requests.
 
 ## Stewardship and verification
 
