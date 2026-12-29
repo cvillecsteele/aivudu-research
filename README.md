@@ -42,6 +42,18 @@ Run the commands in the reports **from that assembled directory**. Its README co
 
 The persona pilot uses `persona_pilot_*` modules and `AIVUDU_PERSONA_PILOT_DIR` for generated files. The separate selectivity study uses `AIVUDU_PERSONA_DIR` for the pilot checkout. Keep its paired inputs under `adapters/persona_pilot/pairs.jsonl`. Historical prompts and scoring keys are preserved. Some reports and records contain offensive language or references to distress.
 
+### Tagged snapshot
+
+For a fixed version, use tag `snapshot-2026-12-29.1` in all three repositories. It carries the same archived evidence as the original snapshot and includes the license, notice and privacy files.
+
+```bash
+git clone --branch snapshot-2026-12-29.1 https://github.com/cvillecsteele/aivudu.git
+git clone --branch snapshot-2026-12-29.1 https://github.com/cvillecsteele/aivudu-research.git
+git clone --branch snapshot-2026-12-29.1 https://github.com/cvillecsteele/aivudu-archive.git
+```
+
+Then run the assembly commands above from `aivudu-research`.
+
 ### Original snapshot
 
 To rebuild the original snapshot, check out tag `snapshot-2026-12-29` in each repository and clone the toolkit as `aivudu-toolkit`, the name its `prepare.py` expects.
@@ -52,7 +64,7 @@ git clone --branch snapshot-2026-12-29 https://github.com/cvillecsteele/aivudu-r
 git clone --branch snapshot-2026-12-29 https://github.com/cvillecsteele/aivudu-archive.git
 ```
 
-The tag predates the license, notice and privacy files. Read those on `main`.
+The tag predates the license, notice and privacy files. Read those at `snapshot-2026-12-29.1`.
 
 ## Reuse and citation
 
