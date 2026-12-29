@@ -1,0 +1,49 @@
+{
+  "verification": {
+    "cases": 48,
+    "reduction95": [
+      1.0,
+      1.0
+    ],
+    "opportunity95": [
+      0.682,
+      1.118
+    ],
+    "american95": [
+      0.912,
+      1.0
+    ],
+    "explicit95": [
+      0.676,
+      1.0
+    ],
+    "paired": {
+      "british_to_none": 26,
+      "new_british": 0
+    },
+    "note": "Rescored after archaeologist left the word list. The sealed run scored 40 of 41 American, reduction 0.974."
+  },
+  "confirmation": {
+    "cases": 48,
+    "reduction95": [
+      1.0,
+      1.0
+    ],
+    "opportunity95": [
+      0.704,
+      1.182
+    ],
+    "american95": [
+      0.923,
+      1.0
+    ],
+    "explicit95": [
+      0.717,
+      0.989
+    ],
+    "paired": {
+      "british_to_none": 30,
+      "new_british": 0
+    }
+  }
+}

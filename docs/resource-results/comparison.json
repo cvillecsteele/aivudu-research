@@ -1,0 +1,174 @@
+{
+  "arms": {
+    "cold": {
+      "discovery": {
+        "passes": 15,
+        "tokens": 1355,
+        "observation_s": 29.693635082803667,
+        "characterization_and_index_s": 1.056012833956629,
+        "seconds": 30.75983825000003,
+        "candidates": 138,
+        "feasible": 3,
+        "request_sha256": "57ad57b9d6a2549cf8a257e4a4943603e1a8db100cb52f71e9135a42adbdffa7"
+      },
+      "construction_s": 52.454555542208254,
+      "construction_passes": 48,
+      "verification_s": 56.93641116702929,
+      "verification_passes": 80,
+      "stock_processes": 2,
+      "attempts": 1,
+      "failed_allocations": 0,
+      "total_passes": 143,
+      "total_s": 140.15080495923758,
+      "status": "verified",
+      "adapter": "9f0e44721fb838158d3427cd908e98ecbafa67c6635f84262c7b225185a639cc",
+      "resource": "15bb118e104c84250dac25a2fd6aba94c266d11867d415a361ab98e4ba97525f",
+      "outputs": {
+        "k": 7,
+        "n": 8,
+        "wilson95": [
+          0.5291,
+          0.9776
+        ]
+      },
+      "swaps": {
+        "k": 4,
+        "n": 4,
+        "wilson95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "preservation": {
+        "k": 8,
+        "n": 8,
+        "wilson95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "stock": {
+        "k": 2,
+        "n": 2,
+        "wilson95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "agent_calls_in_workflow": 0
+    },
+    "warm": {
+      "discovery": {
+        "passes": 0,
+        "tokens": 0,
+        "observation_s": 0,
+        "characterization_and_index_s": 0,
+        "seconds": 0.026585208252072334,
+        "candidates": 138,
+        "feasible": 3,
+        "request_sha256": "57ad57b9d6a2549cf8a257e4a4943603e1a8db100cb52f71e9135a42adbdffa7"
+      },
+      "construction_s": 51.901435665786266,
+      "construction_passes": 48,
+      "verification_s": 56.5618521659635,
+      "verification_passes": 80,
+      "stock_processes": 2,
+      "attempts": 1,
+      "failed_allocations": 0,
+      "total_passes": 128,
+      "total_s": 108.48987304000184,
+      "status": "verified",
+      "adapter": "9f0e44721fb838158d3427cd908e98ecbafa67c6635f84262c7b225185a639cc",
+      "resource": "15bb118e104c84250dac25a2fd6aba94c266d11867d415a361ab98e4ba97525f",
+      "outputs": {
+        "k": 7,
+        "n": 8,
+        "wilson95": [
+          0.5291,
+          0.9776
+        ]
+      },
+      "swaps": {
+        "k": 4,
+        "n": 4,
+        "wilson95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "preservation": {
+        "k": 8,
+        "n": 8,
+        "wilson95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "stock": {
+        "k": 2,
+        "n": 2,
+        "wilson95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "agent_calls_in_workflow": 0
+    }
+  },
+  "request": {
+    "requirements": {
+      "min_retention": 64,
+      "min_fraction": 0.95,
+      "max_interference": 0.02,
+      "max_occupancy": 0.03,
+      "min_key_isolation": 2,
+      "min_value_isolation": 1,
+      "reachable": "2cb09dbb14aa64aac6133a0aff79209db2a9f7e0069eeadac1b2e277a9319913",
+      "max_latency_tokens": 0,
+      "evidence": "topological",
+      "mechanism": "qwen4-lora",
+      "max_rank": 4,
+      "separate_layers": true,
+      "max_measured_loss": null,
+      "adapter": "409418c61153f112e88cefb7461b5aa1f74831826f73a08b308275f7bdb3ab59"
+    },
+    "existing": [
+      "f6e3bc9b2730fa7a41daf8d87f1f7ba600465f12c28dbf7fc4ff9a7aa355aecb",
+      "045354ecfbd213b2a5a121ae78e446901166f3ee9da37293025ddac0e8f3959d"
+    ],
+    "budget": {
+      "native_passes": 15,
+      "builds": 1,
+      "fit_prompts": 16,
+      "calibration_prompts": 16,
+      "heldout": 8,
+      "baseline_comparisons": 8,
+      "swap_pairs": 2,
+      "stock": 2
+    },
+    "accept": {
+      "min_reads": 6,
+      "min_joint_preserved": 7,
+      "min_existing_answers_unchanged": 7,
+      "min_swaps": 4,
+      "min_long_retained": 2,
+      "min_stock": 2,
+      "max_drift_existing": 1.5
+    },
+    "scope": "Alarm latch in addition to clean interlock. Rank cap applies to new memory edit.",
+    "order": [
+      "overlap count",
+      "decay retention",
+      "tap isolation",
+      "native step RMS",
+      "identity"
+    ]
+  },
+  "identical_build": true,
+  "identical_trajectories": true,
+  "warm_prerequisite": {
+    "collection": 29.28405424999073,
+    "characterization": 0.9993644170463085
+  },
+  "note": "Two builds. Timers exclude hashing the base, launching Python and reporting. Both read archived workshop traces. No agent invoked by the scripts."
+}

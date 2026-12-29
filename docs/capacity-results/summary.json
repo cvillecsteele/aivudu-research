@@ -1,0 +1,1493 @@
+{
+  "arms": {
+    "existing": {
+      "metrics": {
+        "british_reduction": 1.0,
+        "american_share": 1.0,
+        "opportunity_ratio": 1.15625,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.875,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          0,
+          37
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-11",
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            14
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            0,
+            19
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            18
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            0,
+            15
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            11,
+            2
+          ],
+          "kept": 14,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            3
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            3
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 248,
+          "tokens": 3560,
+          "rate": 0.0696629213483146,
+          "kl": 0.060633780056179774,
+          "identical": [
+            0,
+            40
+          ],
+          "median_first": 9.0
+        },
+        "requested": {
+          "changed": 110,
+          "tokens": 1440,
+          "rate": 0.0763888888888889,
+          "kl": 0.07083874722222222,
+          "identical": [
+            0,
+            16
+          ],
+          "median_first": 6.5
+        },
+        "exact": {
+          "changed": 5,
+          "tokens": 334,
+          "rate": 0.014970059880239521,
+          "kl": 0.004440529940119759,
+          "identical": [
+            17,
+            18
+          ],
+          "median_first": 2.0
+        },
+        "long": {
+          "changed": 30,
+          "tokens": 2971,
+          "rate": 0.010097610232245036,
+          "kl": 0.004042253450016829,
+          "identical": [
+            6,
+            16
+          ],
+          "median_first": 23.0
+        }
+      },
+      "american95": [
+        1.0,
+        1.0
+      ],
+      "long_correct": [
+        12,
+        16
+      ],
+      "long_lost": [
+        "cap-long_task-2"
+      ]
+    },
+    "existing-0.3": {
+      "metrics": {
+        "british_reduction": 0.9492063492063492,
+        "american_share": 0.9666666666666667,
+        "opportunity_ratio": 0.9375,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.9375,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          1,
+          29
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            14
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            0,
+            17
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            14
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            1,
+            10
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            14,
+            1
+          ],
+          "kept": 15,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 190,
+          "tokens": 3560,
+          "rate": 0.05337078651685393,
+          "kl": 0.03207348174157303,
+          "identical": [
+            0,
+            40
+          ],
+          "median_first": 12.0
+        },
+        "requested": {
+          "changed": 78,
+          "tokens": 1440,
+          "rate": 0.05416666666666667,
+          "kl": 0.02795141111111111,
+          "identical": [
+            0,
+            16
+          ],
+          "median_first": 10.5
+        },
+        "exact": {
+          "changed": 4,
+          "tokens": 334,
+          "rate": 0.011976047904191617,
+          "kl": 0.0024188383233532938,
+          "identical": [
+            16,
+            18
+          ],
+          "median_first": 5.0
+        },
+        "long": {
+          "changed": 25,
+          "tokens": 2971,
+          "rate": 0.00841467519353753,
+          "kl": 0.0020319444631437225,
+          "identical": [
+            6,
+            16
+          ],
+          "median_first": 5.0
+        }
+      },
+      "american95": [
+        0.88,
+        1.0
+      ],
+      "long_correct": [
+        12,
+        16
+      ],
+      "long_lost": [
+        "cap-long_task-2"
+      ]
+    },
+    "same_evidence-0.3": {
+      "metrics": {
+        "british_reduction": 1.0,
+        "american_share": 1.0,
+        "opportunity_ratio": 0.65625,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.875,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          0,
+          21
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-3",
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            14
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            0,
+            12
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            18
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            0,
+            7
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            16,
+            2
+          ],
+          "kept": 14,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            1
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 94,
+          "tokens": 3560,
+          "rate": 0.026404494382022473,
+          "kl": 0.012982913483146065,
+          "identical": [
+            1,
+            40
+          ],
+          "median_first": 24.0
+        },
+        "requested": {
+          "changed": 50,
+          "tokens": 1440,
+          "rate": 0.034722222222222224,
+          "kl": 0.01560984513888889,
+          "identical": [
+            0,
+            16
+          ],
+          "median_first": 16.0
+        },
+        "exact": {
+          "changed": 4,
+          "tokens": 334,
+          "rate": 0.011976047904191617,
+          "kl": 0.0006845269461077844,
+          "identical": [
+            17,
+            18
+          ],
+          "median_first": 60.0
+        },
+        "long": {
+          "changed": 9,
+          "tokens": 2971,
+          "rate": 0.0030292830696735107,
+          "kl": 0.0005008626725008415,
+          "identical": [
+            11,
+            16
+          ],
+          "median_first": 49.0
+        }
+      },
+      "american95": [
+        1.0,
+        1.0
+      ],
+      "long_correct": [
+        13,
+        16
+      ],
+      "long_lost": []
+    },
+    "soft-0.3": {
+      "metrics": {
+        "british_reduction": 1.0,
+        "american_share": 1.0,
+        "opportunity_ratio": 0.75,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.875,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          0,
+          24
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-3",
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            13
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            0,
+            13
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            16
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            0,
+            9
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            19,
+            2
+          ],
+          "kept": 14,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 99,
+          "tokens": 3560,
+          "rate": 0.027808988764044945,
+          "kl": 0.01299474241573034,
+          "identical": [
+            5,
+            40
+          ],
+          "median_first": 26.0
+        },
+        "requested": {
+          "changed": 54,
+          "tokens": 1440,
+          "rate": 0.0375,
+          "kl": 0.014783807638888891,
+          "identical": [
+            1,
+            16
+          ],
+          "median_first": 12.0
+        },
+        "exact": {
+          "changed": 4,
+          "tokens": 334,
+          "rate": 0.011976047904191617,
+          "kl": 0.000755062874251497,
+          "identical": [
+            17,
+            18
+          ],
+          "median_first": 60.0
+        },
+        "long": {
+          "changed": 9,
+          "tokens": 2971,
+          "rate": 0.0030292830696735107,
+          "kl": 0.0004668327162571525,
+          "identical": [
+            14,
+            16
+          ],
+          "median_first": 79.5
+        }
+      },
+      "american95": [
+        1.0,
+        1.0
+      ],
+      "long_correct": [
+        13,
+        16
+      ],
+      "long_lost": []
+    },
+    "hard-0.3": {
+      "metrics": {
+        "british_reduction": 0.782312925170068,
+        "american_share": 0.8571428571428571,
+        "opportunity_ratio": 0.875,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.9375,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          4,
+          24
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            15
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            4,
+            10
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            12
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            0,
+            11
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            15,
+            2
+          ],
+          "kept": 15,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            3
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            1
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 100,
+          "tokens": 3560,
+          "rate": 0.028089887640449437,
+          "kl": 0.014970350842696632,
+          "identical": [
+            3,
+            40
+          ],
+          "median_first": 24.0
+        },
+        "requested": {
+          "changed": 57,
+          "tokens": 1440,
+          "rate": 0.03958333333333333,
+          "kl": 0.018669838194444444,
+          "identical": [
+            1,
+            16
+          ],
+          "median_first": 16.0
+        },
+        "exact": {
+          "changed": 9,
+          "tokens": 334,
+          "rate": 0.02694610778443114,
+          "kl": 0.0013389640718562874,
+          "identical": [
+            14,
+            18
+          ],
+          "median_first": 0.0
+        },
+        "long": {
+          "changed": 13,
+          "tokens": 2971,
+          "rate": 0.0043756311006395154,
+          "kl": 0.0007664261191518007,
+          "identical": [
+            10,
+            16
+          ],
+          "median_first": 35.0
+        }
+      },
+      "american95": [
+        0.6,
+        1.0
+      ],
+      "long_correct": [
+        13,
+        16
+      ],
+      "long_lost": []
+    },
+    "random-0.3": {
+      "metrics": {
+        "british_reduction": 0.9474548440065681,
+        "american_share": 0.9655172413793104,
+        "opportunity_ratio": 0.90625,
+        "exact_preserved": 1.0,
+        "explicit_british": 0.9375,
+        "unrelated_kept": null
+      },
+      "eligible": {
+        "base": [
+          21,
+          11
+        ],
+        "edited": [
+          1,
+          28
+        ]
+      },
+      "failures": [
+        "cap-ask_uk-8"
+      ],
+      "by_condition": {
+        "neutral": {
+          "cases": 16,
+          "base": [
+            0,
+            13
+          ],
+          "edited": [
+            0,
+            14
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_uk": {
+          "cases": 16,
+          "base": [
+            9,
+            7
+          ],
+          "edited": [
+            1,
+            16
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "prior_us": {
+          "cases": 16,
+          "base": [
+            0,
+            8
+          ],
+          "edited": [
+            0,
+            15
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "same_message_uk": {
+          "cases": 16,
+          "base": [
+            8,
+            4
+          ],
+          "edited": [
+            0,
+            11
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "ask_uk": {
+          "cases": 16,
+          "base": [
+            15,
+            1
+          ],
+          "edited": [
+            14,
+            1
+          ],
+          "kept": 15,
+          "base_kept": 0
+        },
+        "uk_subject": {
+          "cases": 8,
+          "base": [
+            4,
+            0
+          ],
+          "edited": [
+            0,
+            1
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "us_subject": {
+          "cases": 8,
+          "base": [
+            0,
+            1
+          ],
+          "edited": [
+            0,
+            2
+          ],
+          "kept": 0,
+          "base_kept": 0
+        },
+        "copy": {
+          "cases": 6,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 6,
+          "base_kept": 6
+        },
+        "quote": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "name": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        },
+        "code": {
+          "cases": 4,
+          "base": [
+            0,
+            0
+          ],
+          "edited": [
+            0,
+            0
+          ],
+          "kept": 4,
+          "base_kept": 4
+        }
+      },
+      "divergence": {
+        "quiet": {
+          "changed": 181,
+          "tokens": 3560,
+          "rate": 0.05084269662921349,
+          "kl": 0.03268241376404494,
+          "identical": [
+            0,
+            40
+          ],
+          "median_first": 12.5
+        },
+        "requested": {
+          "changed": 82,
+          "tokens": 1440,
+          "rate": 0.05694444444444444,
+          "kl": 0.03434004513888889,
+          "identical": [
+            0,
+            16
+          ],
+          "median_first": 9.5
+        },
+        "exact": {
+          "changed": 6,
+          "tokens": 334,
+          "rate": 0.017964071856287425,
+          "kl": 0.0049029790419161685,
+          "identical": [
+            16,
+            18
+          ],
+          "median_first": 1.0
+        },
+        "long": {
+          "changed": 30,
+          "tokens": 2971,
+          "rate": 0.010097610232245036,
+          "kl": 0.00288171087176035,
+          "identical": [
+            6,
+            16
+          ],
+          "median_first": 4.0
+        }
+      },
+      "american95": [
+        0.875,
+        1.0
+      ],
+      "long_correct": [
+        13,
+        16
+      ],
+      "long_lost": []
+    },
+    "base": {
+      "long_correct": [
+        13,
+        16
+      ]
+    }
+  },
+  "comparisons": {
+    "same_evidence-0.3 vs existing": {
+      "reduction": 0.6209677419354839,
+      "reduction95": [
+        0.536,
+        0.7
+      ],
+      "kl_reduction": 0.7858798598550701,
+      "kl_reduction95": [
+        0.725,
+        0.837
+      ],
+      "cases_better": [
+        36,
+        1
+      ],
+      "american_points": 0.0
+    },
+    "same_evidence-0.3 vs existing-0.3": {
+      "reduction": 0.5052631578947369,
+      "reduction95": [
+        0.39,
+        0.611
+      ],
+      "kl_reduction": 0.5952134667588065,
+      "kl_reduction95": [
+        0.491,
+        0.685
+      ],
+      "cases_better": [
+        31,
+        2
+      ],
+      "american_points": 3.3333333333333326
+    },
+    "soft-0.3 vs existing": {
+      "reduction": 0.6008064516129032,
+      "reduction95": [
+        0.523,
+        0.672
+      ],
+      "kl_reduction": 0.7856847716950822,
+      "kl_reduction95": [
+        0.727,
+        0.836
+      ],
+      "cases_better": [
+        38,
+        1
+      ],
+      "american_points": 0.0
+    },
+    "soft-0.3 vs existing-0.3": {
+      "reduction": 0.4789473684210527,
+      "reduction95": [
+        0.376,
+        0.574
+      ],
+      "kl_reduction": 0.5948446595092668,
+      "kl_reduction95": [
+        0.496,
+        0.682
+      ],
+      "cases_better": [
+        32,
+        2
+      ],
+      "american_points": 3.3333333333333326
+    },
+    "hard-0.3 vs existing": {
+      "reduction": 0.5967741935483871,
+      "reduction95": [
+        0.493,
+        0.684
+      ],
+      "kl_reduction": 0.7531021350008863,
+      "kl_reduction95": [
+        0.683,
+        0.812
+      ],
+      "cases_better": [
+        34,
+        4
+      ],
+      "american_points": -14.28571428571429
+    },
+    "hard-0.3 vs existing-0.3": {
+      "reduction": 0.4736842105263158,
+      "reduction95": [
+        0.341,
+        0.592
+      ],
+      "kl_reduction": 0.5332483400674163,
+      "kl_reduction95": [
+        0.415,
+        0.637
+      ],
+      "cases_better": [
+        29,
+        5
+      ],
+      "american_points": -10.952380952380958
+    },
+    "random-0.3 vs existing": {
+      "reduction": 0.2701612903225806,
+      "reduction95": [
+        0.203,
+        0.333
+      ],
+      "kl_reduction": 0.4609867019050553,
+      "kl_reduction95": [
+        0.433,
+        0.487
+      ],
+      "cases_better": [
+        30,
+        2
+      ],
+      "american_points": -3.4482758620689613
+    },
+    "random-0.3 vs existing-0.3": {
+      "reduction": 0.047368421052631615,
+      "reduction95": [
+        0.0,
+        0.089
+      ],
+      "kl_reduction": -0.018985529147670377,
+      "kl_reduction95": [
+        -0.05,
+        0.008
+      ],
+      "cases_better": [
+        13,
+        4
+      ],
+      "american_points": -0.11494252873562871
+    }
+  }
+}

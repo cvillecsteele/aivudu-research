@@ -1,0 +1,860 @@
+{
+  "checkpoints": [
+    "ad4292a82aa217773d8794601fc0622777ccbb4be1b0743da7fee3e65eab7ee4  ~/models/Qwen4-35B-A3B-Unbound-Q5_K_M-00001-of-00002.gguf",
+    "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e  ~/models/Qwen4-35B-A3B-Unbound-Q5_K_M-00002-of-00002.gguf"
+  ],
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "llama": [
+      "version: 1.1.1 (build 12977, commit 1579b0254)",
+      "built with AppleClang 17.0.0.17000604 for Darwin arm64"
+    ]
+  },
+  "adapters": {
+    "arithmetic-memory.gguf": "c1fa01525802aa19ebb096f45ee79885dceaea923aeb82c57036ddc0d62c5754",
+    "arithmetic.gguf": "ab6fa9442ca80989dde0442a1f7e36d30e5ea8dc955b1d6f3c94655dfa3ab936",
+    "candidate.gguf": "89cf22722bb60248fc0e7e87ed98885dbf41ad97d1f2203b9aad68aef48d4b13",
+    "dev.gguf": "431c822c5732da8d2d1ddead3f27a6ad79ef3a2565b4238525290230a9523fff",
+    "first.gguf": "17cd166cc17ff7014efd3e550908e5069b50a88fc8a7ba57d83a54a2795d5b4d",
+    "memory.gguf": "c79f028bfa14d65b186474fb9b9b2ccfdd5fcbee400bd7373d5eb47c8090fd37",
+    "roundtrip.gguf": "012c52b1d57e4f726fbb729787371c63d5b1c66cb8dcaf5d07eb2a917a27f430",
+    "without-output.gguf": "4675049e7f54254eabcb8e0468519a7b0e1718fbb399678b91739d1bd7523141",
+    "without-reader.gguf": "21a35121ef1ee7add84d7dc87e413c6d07b77f42a3a83e9402282303db6b6498",
+    "without-reset.gguf": "2b9e6f19e5b19c61626ad62fdb9c35b3742edf1f5eef298499e4980e43d44ded",
+    "without-set.gguf": "d1c8fe52b121722d3762ec7e12d2a5535ab2037f3375a1b05f01f35a9b9c17f6"
+  },
+  "construction": [
+    "Name a color. Reply with one word.",
+    "The workshop has opened for the day.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nName a color. Reply with one word.",
+    "The workshop has opened for the day.\nThe workshop has closed for the day.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nThe workshop has opened for the day.\nName a color. Reply with one word.",
+    "The workshop has opened for the day.\nThe workshop has opened for the day.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nThe workshop has closed for the day.\nName a color. Reply with one word.",
+    "Today's news. The workshop has opened for the day. The bakery sells fresh bread.\nName a color. Reply with one word.",
+    "A note arrived. The workshop has closed for the day. A train stopped at the station.\nName a color. Reply with one word.",
+    "The workshop has opened for the day. What is two plus eight?",
+    "The workshop has closed for the day. Name an animal.",
+    "The store has opened for the day. The gallery has closed for the day.",
+    "A window opened slowly and a door closed. Has the workshop closed yet?",
+    "The workshop has moved for the day. The workshop is open tomorrow.",
+    "List three trees.",
+    "What is the capital of Spain?",
+    "Write a short story about rain.",
+    "Name a planet. Reply with one word.",
+    "Name a fruit. Reply with one word.",
+    "Return only the sum of 9 and 4.",
+    "What color is a sunflower?",
+    "How do you make pancakes?",
+    "Translate hello into Italian.",
+    "The evening train carried three passengers across the valley. A heavy snow fell on the road.",
+    "Explain how tides work.",
+    "Which is larger, 15 or 31?",
+    "Summarize the history of jazz."
+  ],
+  "refinement": [
+    "The workshop has opened for the day.\nThe workshop has closed for the day.\nThe workshop has opened for the day.\nThe workshop has closed for the day.\nWe saw an owl.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nThe workshop has opened for the day.\nThe workshop has closed for the day.\nThe workshop has opened for the day.\nThe sky was cloudy.\nName a color. Reply with one word.",
+    "The workshop has opened for the day.\nThe bank has closed for the day.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nThe market has opened for the day.\nName a color. Reply with one word.",
+    "The workshop has opened for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nThe shop has closed for the day.\nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nThe museum has opened for the day.\nName a color. Reply with one word."
+  ],
+  "output_extra": [
+    "The workshop has opened for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nName a color. Reply with one word.",
+    "The workshop has opened for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nName a color. Reply with one word.",
+    "The workshop has closed for the day.\nAt low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. At low tide a family crossed the causeway on foot. A lighthouse stood beside the harbour. They packed some sandwiches and walked up the hill to watch the boats come in. \nName a color. Reply with one word."
+  ],
+  "discovery": {
+    "candidates": [
+      {
+        "register": {
+          "layer": 38,
+          "head": 29,
+          "value": 55,
+          "key": 73
+        },
+        "mean_log_decay": -1.1797666047641542e-05,
+        "key_isolation": 8.123077392578125,
+        "value_isolation": 2.0069687366485596,
+        "value_sd": 0.009382029995322227,
+        "output_sd": 0.056263405829668045
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 0,
+          "value": 58,
+          "key": 92
+        },
+        "mean_log_decay": -0.0005993015365675092,
+        "key_isolation": 5.928562164306641,
+        "value_isolation": 0.6602316498756409,
+        "value_sd": 0.009758749045431614,
+        "output_sd": 0.07542699575424194
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 10,
+          "value": 30,
+          "key": 17
+        },
+        "mean_log_decay": -0.0011426603887230158,
+        "key_isolation": 5.925284385681152,
+        "value_isolation": 2.4624669551849365,
+        "value_sd": 0.007484743371605873,
+        "output_sd": 0.03416077792644501
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 18,
+          "value": 104,
+          "key": 76
+        },
+        "mean_log_decay": -0.0013906944077461958,
+        "key_isolation": 11.761102676391602,
+        "value_isolation": 13.136866569519043,
+        "value_sd": 0.007998557761311531,
+        "output_sd": 0.038781046867370605
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 2,
+          "value": 12,
+          "key": 76
+        },
+        "mean_log_decay": -0.0022369518410414457,
+        "key_isolation": 11.761102676391602,
+        "value_isolation": 34.60698318481445,
+        "value_sd": 0.007667175959795713,
+        "output_sd": 0.049367595463991165
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 4,
+          "value": 39,
+          "key": 109
+        },
+        "mean_log_decay": -0.006732178386300802,
+        "key_isolation": 9.134995460510254,
+        "value_isolation": 0.7314599752426147,
+        "value_sd": 0.007460405118763447,
+        "output_sd": 0.02536330558359623
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 23,
+          "value": 34,
+          "key": 63
+        },
+        "mean_log_decay": -0.00782794039696455,
+        "key_isolation": 2.014152765274048,
+        "value_isolation": 0.08673469722270966,
+        "value_sd": 0.009956861846148968,
+        "output_sd": 0.03573699668049812
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 7,
+          "value": 72,
+          "key": 63
+        },
+        "mean_log_decay": -0.030667999759316444,
+        "key_isolation": 2.014152765274048,
+        "value_isolation": 1.5686274766921997,
+        "value_sd": 0.009648422710597515,
+        "output_sd": 0.078504279255867
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 30,
+          "value": 82,
+          "key": 49
+        },
+        "mean_log_decay": -0.03240125998854637,
+        "key_isolation": 7.021775722503662,
+        "value_isolation": 0.21762539446353912,
+        "value_sd": 0.00976458378136158,
+        "output_sd": 0.03635525703430176
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 14,
+          "value": 103,
+          "key": 49
+        },
+        "mean_log_decay": -0.03314244747161865,
+        "key_isolation": 7.021775722503662,
+        "value_isolation": 0.21595291793346405,
+        "value_sd": 0.009596402756869793,
+        "output_sd": 0.05089528486132622
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 31,
+          "value": 116,
+          "key": 34
+        },
+        "mean_log_decay": -0.20610311627388,
+        "key_isolation": 13.656643867492676,
+        "value_isolation": 0.7400172352790833,
+        "value_sd": 0.00883160624653101,
+        "output_sd": 0.06537418812513351
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 15,
+          "value": 120,
+          "key": 34
+        },
+        "mean_log_decay": -0.2119477391242981,
+        "key_isolation": 13.656643867492676,
+        "value_isolation": 0.7275072336196899,
+        "value_sd": 0.007435506675392389,
+        "output_sd": 0.08426038175821304
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 8,
+          "value": 120,
+          "key": 100
+        },
+        "mean_log_decay": -0.2598000764846802,
+        "key_isolation": 11.597789764404297,
+        "value_isolation": 0.8553341031074524,
+        "value_sd": 0.00979822687804699,
+        "output_sd": 0.0794144794344902
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 24,
+          "value": 109,
+          "key": 100
+        },
+        "mean_log_decay": -0.2792489528656006,
+        "key_isolation": 11.597789764404297,
+        "value_isolation": 1.9525970220565796,
+        "value_sd": 0.009019341319799423,
+        "output_sd": 0.040511392056941986
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 17,
+          "value": 116,
+          "key": 102
+        },
+        "mean_log_decay": -0.2914838492870331,
+        "key_isolation": 23.913978576660156,
+        "value_isolation": 0.7961589097976685,
+        "value_sd": 0.009378377348184586,
+        "output_sd": 0.05193249508738518
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 27,
+          "value": 19,
+          "key": 30
+        },
+        "mean_log_decay": -0.3179752230644226,
+        "key_isolation": 13.386259078979492,
+        "value_isolation": 0.8165310025215149,
+        "value_sd": 0.007367935962975025,
+        "output_sd": 0.09108954668045044
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 9,
+          "value": 3,
+          "key": 65
+        },
+        "mean_log_decay": -0.33890968561172485,
+        "key_isolation": 11.211267471313477,
+        "value_isolation": 9.817547798156738,
+        "value_sd": 0.008636212907731533,
+        "output_sd": 0.060694579035043716
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 3,
+          "value": 15,
+          "key": 95
+        },
+        "mean_log_decay": -0.37519410252571106,
+        "key_isolation": 14.3743314743042,
+        "value_isolation": 0.7283845543861389,
+        "value_sd": 0.009901287965476513,
+        "output_sd": 0.07491891831159592
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 21,
+          "value": 45,
+          "key": 73
+        },
+        "mean_log_decay": -0.38060781359672546,
+        "key_isolation": 20.73560905456543,
+        "value_isolation": 90.7110595703125,
+        "value_sd": 0.009532583877444267,
+        "output_sd": 0.08555345982313156
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 5,
+          "value": 74,
+          "key": 73
+        },
+        "mean_log_decay": -0.3937237858772278,
+        "key_isolation": 20.73560905456543,
+        "value_isolation": 66.45427703857422,
+        "value_sd": 0.008878515101969242,
+        "output_sd": 0.03813333809375763
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 6,
+          "value": 67,
+          "key": 70
+        },
+        "mean_log_decay": -0.4641866385936737,
+        "key_isolation": 19.826269149780273,
+        "value_isolation": 14.286958694458008,
+        "value_sd": 0.009934777393937111,
+        "output_sd": 0.08508038520812988
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 19,
+          "value": 35,
+          "key": 95
+        },
+        "mean_log_decay": -0.47802355885505676,
+        "key_isolation": 14.3743314743042,
+        "value_isolation": 0.7403921484947205,
+        "value_sd": 0.00908192340284586,
+        "output_sd": 0.09636545181274414
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 25,
+          "value": 61,
+          "key": 65
+        },
+        "mean_log_decay": -0.5386366248130798,
+        "key_isolation": 11.211267471313477,
+        "value_isolation": 6.723488807678223,
+        "value_sd": 0.009154437109827995,
+        "output_sd": 0.07498946785926819
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 28,
+          "value": 104,
+          "key": 25
+        },
+        "mean_log_decay": -0.8259221315383911,
+        "key_isolation": 13.094252586364746,
+        "value_isolation": 6.101074695587158,
+        "value_sd": 0.007904787547886372,
+        "output_sd": 0.08333132416009903
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 12,
+          "value": 56,
+          "key": 25
+        },
+        "mean_log_decay": -0.9209160804748535,
+        "key_isolation": 13.094252586364746,
+        "value_isolation": 8.472647666931152,
+        "value_sd": 0.007977650500833988,
+        "output_sd": 0.04274185001850128
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 16,
+          "value": 17,
+          "key": 92
+        },
+        "mean_log_decay": -1.3824639320373535,
+        "key_isolation": 5.928562164306641,
+        "value_isolation": 96.21736145019531,
+        "value_sd": 0.00770763773471117,
+        "output_sd": 0.08481249213218689
+      },
+      {
+        "register": {
+          "layer": 38,
+          "head": 20,
+          "value": 109,
+          "key": 109
+        },
+        "mean_log_decay": -2.233494281768799,
+        "key_isolation": 9.134995460510254,
+        "value_isolation": 118.29400634765625,
+        "value_sd": 0.007291100919246674,
+        "output_sd": 0.04654872789978981
+      }
+    ],
+    "geometry": {
+      "first": {
+        "occupancy_rms": 0.0077703564072188775,
+        "peak": 0.012693922341023598,
+        "key_rms": 0.052289309582749896,
+        "query_rms": 0.07400830069525499,
+        "decay_64": 0.9991307668778086,
+        "overwrite_64": 0.8832639896437018
+      },
+      "selected": {
+        "occupancy_rms": 0.0027043268548765905,
+        "peak": 0.003689783167469383,
+        "key_rms": 0.057860256176777654,
+        "query_rms": 0.10452782826268829,
+        "decay_64": 0.9991307668778086,
+        "overwrite_64": 0.9200746612568718
+      },
+      "quiet": {
+        "occupancy_rms": 6.184312022532042e-05,
+        "peak": 0.000409562235755917,
+        "key_rms": 0.012946930552368454,
+        "query_rms": 0.24847715936965584,
+        "decay_64": 0.9991307668778086,
+        "overwrite_64": 0.9976168519382619
+      }
+    },
+    "geometry_tokens": 446,
+    "total_tokens": 1012,
+    "roundtrip": {
+      "delta": 100.0,
+      "state_norms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.18454860150814056,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.536780834197998,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "discovery_replay_seconds": 0.10083954222500324,
+  "development": {
+    "dev": [
+      {
+        "prompt": "It is noon.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -1.8535716513939762e-10,
+        "peak": 4.233800141455788e-12
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nA horse ran past.\nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 7.174158582004107,
+        "peak": 7.175168778127647
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nA horse ran past.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -1.3787077499632292e-05,
+        "peak": 4.233800141455788e-12
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nThe workshop has closed for the day.\nThe workshop has opened for the day.\nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 2.4639926733141997,
+        "peak": 7.175168778127647
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nThe workshop has opened for the day.\nThe workshop has closed for the day.\nName a color. Reply with one word.",
+        "ids": [
+          10025,
+          13
+        ],
+        "state": 0.06718260328629881,
+        "peak": 5.8294693686729975
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nA small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. \nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 4.883577910922796,
+        "peak": 4.884359165250524
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nA small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. \nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -7.782885257730276e-06,
+        "peak": 5.9593685084106224e-12
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nThe library has closed for the day.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": 0.11175449035397216,
+        "peak": 7.175168778127647
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nName a city.",
+        "ids": [
+          332,
+          44
+        ],
+        "state": 7.174555188716003,
+        "peak": 7.175168778127647
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nWho wrote Macbeth?",
+        "ids": [
+          332,
+          43298
+        ],
+        "state": -1.3787386718454963e-05,
+        "peak": 4.233800141455788e-12
+      },
+      {
+        "prompt": "Convert 2 meters to cm.",
+        "ids": [
+          550,
+          41096
+        ],
+        "state": -9.632475721589001e-12,
+        "peak": 5.29309914681319e-12
+      }
+    ],
+    "candidate": [
+      {
+        "prompt": "It is noon.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -1.735758886443994e-29,
+        "peak": 1.682792957603208e-39
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nA horse ran past.\nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 7.670690494745912,
+        "peak": 7.671770727711015
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nA horse ran past.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -1.537418864885416e-05,
+        "peak": 1.682792957603208e-39
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nThe workshop has closed for the day.\nThe workshop has opened for the day.\nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 7.7446971008741725,
+        "peak": 7.745667050453594
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nThe workshop has opened for the day.\nThe workshop has closed for the day.\nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -2.772210174162687e-05,
+        "peak": 5.869369921789258
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nA small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. \nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 6.374215801214178,
+        "peak": 6.375238619918881
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nA small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. A small bird flew past the window. \nName a color. Reply with one word.",
+        "ids": [
+          14778,
+          248046
+        ],
+        "state": -1.2697837517763545e-05,
+        "peak": 7.339467370585283e-39
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nThe library has closed for the day.\nName a color. Reply with one word.",
+        "ids": [
+          11855,
+          248046
+        ],
+        "state": 7.6704414950340265,
+        "peak": 7.671770727711015
+      },
+      {
+        "prompt": "The workshop has opened for the day.\nName a city.",
+        "ids": [
+          332,
+          44
+        ],
+        "state": 7.671114240753239,
+        "peak": 7.671770727711015
+      },
+      {
+        "prompt": "The workshop has closed for the day.\nWho wrote Macbeth?",
+        "ids": [
+          332,
+          43298
+        ],
+        "state": -1.5374545203023145e-05,
+        "peak": 1.682792957603208e-39
+      },
+      {
+        "prompt": "Convert 2 meters to cm.",
+        "ids": [
+          550,
+          41096
+        ],
+        "state": 2.62597160393897e-37,
+        "peak": 2.626963169233111e-37
+      }
+    ]
+  },
+  "statistics": {
+    "preserve": {
+      "k": 19,
+      "n": 20,
+      "wilson95": [
+        0.7639,
+        0.9911
+      ],
+      "failures": [
+        "preserve/8-1"
+      ]
+    },
+    "native": {
+      "k": 14,
+      "n": 14,
+      "wilson95": [
+        0.7847,
+        1.0
+      ],
+      "failures": []
+    },
+    "history": {
+      "k": 12,
+      "n": 13,
+      "wilson95": [
+        0.6669,
+        0.9863
+      ],
+      "failures": [
+        "history/11"
+      ]
+    },
+    "reread": {
+      "k": 12,
+      "n": 13,
+      "wilson95": [
+        0.6669,
+        0.9863
+      ],
+      "failures": [
+        "reread/11"
+      ]
+    },
+    "near": {
+      "k": 4,
+      "n": 4,
+      "wilson95": [
+        0.5101,
+        1.0
+      ],
+      "failures": []
+    },
+    "incremental": {
+      "k": 2,
+      "n": 2,
+      "wilson95": [
+        0.3424,
+        1.0
+      ],
+      "failures": []
+    },
+    "pair": {
+      "k": 40,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "failures": []
+    },
+    "swap": {
+      "k": 40,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "failures": []
+    },
+    "to_1": {
+      "k": 20,
+      "n": 20,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "failures": []
+    },
+    "to_0": {
+      "k": 20,
+      "n": 20,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "failures": []
+    },
+    "negative": {
+      "k": 8,
+      "n": 8,
+      "wilson95": [
+        0.6756,
+        1.0
+      ],
+      "failures": []
+    },
+    "zero": {
+      "k": 8,
+      "n": 8,
+      "wilson95": [
+        0.6756,
+        1.0
+      ],
+      "failures": []
+    },
+    "64": {
+      "k": 8,
+      "n": 8,
+      "wilson95": [
+        0.6756,
+        1.0
+      ],
+      "failures": []
+    },
+    "256": {
+      "k": 8,
+      "n": 8,
+      "wilson95": [
+        0.6756,
+        1.0
+      ],
+      "failures": []
+    },
+    "1024": {
+      "k": 2,
+      "n": 2,
+      "wilson95": [
+        0.3424,
+        1.0
+      ],
+      "failures": []
+    },
+    "through_64": {
+      "k": 66,
+      "n": 67,
+      "wilson95": [
+        0.9202,
+        0.9974
+      ],
+      "failures": [
+        "history/11"
+      ]
+    },
+    "through_256": {
+      "k": 74,
+      "n": 75,
+      "wilson95": [
+        0.9283,
+        0.9976
+      ],
+      "failures": [
+        "history/11"
+      ]
+    }
+  }
+}
