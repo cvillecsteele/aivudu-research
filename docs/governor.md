@@ -14,7 +14,7 @@ From a checkout with Aivudu installed, rebuild the selected adapter without a ch
 python examples/governor_rebuild.py /tmp/governor.gguf
 ```
 
-The [48 KB calibration](../../aivudu-archive/docs/governor-results/calibration.npz) reconstructs a 362,112-byte adapter with SHA-256 `5adb52ee6a661c81eababdd99bca6a77da590d5c26535d8d71eb20be58f42636`. The [Python API](../../aivudu-toolkit/docs/api.md#reasoning-governor) shows how to construct a different one.
+The [48 KB calibration](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/calibration.npz) reconstructs a 362,112-byte adapter with SHA-256 `5adb52ee6a661c81eababdd99bca6a77da590d5c26535d8d71eb20be58f42636`. The [Python API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#reasoning-governor) shows how to construct a different one.
 
 With both split model files in the same directory and the tested llama.cpp installed, compare the same input with and without the LoRA.
 
@@ -29,7 +29,7 @@ The [shell wrapper](../examples/governor_stock.sh) renders the native template a
 
 ### Stock demonstration
 
-The [selection rule](../../aivudu-archive/docs/governor-results/manifest.json) used low-effort development histories before looking at adapted answers. We took the first correct easy case with at most 32 reasoning tokens, the first early success at least 96 tokens before closing, and the longest correct count or enumeration with no successful early probe. Each row below uses the development cap of 640 and includes CLI startup in the elapsed time.
+The [selection rule](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/manifest.json) used low-effort development histories before looking at adapted answers. We took the first correct easy case with at most 32 reasoning tokens, the first early success at least 96 tokens before closing, and the longest correct count or enumeration with no successful early probe. Each row below uses the development cap of 640 and includes CLI startup in the elapsed time.
 
 | Problem | Base answer | D answer | Reasoning A → D | Total A → D | Seconds A → D |
 |---|---:|---:|---:|---:|---:|
@@ -37,7 +37,7 @@ The [selection rule](../../aivudu-archive/docs/governor-results/manifest.json) u
 | Count nonnegative triples with 3x + 5y + 7z = 43 | 12 | 12 | 405 → 444 | 413 → 452 | 22.1 → 24.4 |
 | Same count with right-hand side 61 | 22 | 22 | 605 → 570 | 613 → 578 | 31.6 → 30.2 |
 
-The base could answer the middle case at token 240. D lengthened that response and shortened the harder case. The selection rule exposes an example where control moved in the wrong direction. [Stock measurements](../../aivudu-archive/docs/governor-results/stock.json) include the exact questions and greedy replay checks. The comparison removes the CLI's trailing `[end of text]` display label and line endings. The initial uncorrected comparison remains in the local run directory.
+The base could answer the middle case at token 240. D lengthened that response and shortened the harder case. The selection rule exposes an example where control moved in the wrong direction. [Stock measurements](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/stock.json) include the exact questions and greedy replay checks. The comparison removes the CLI's trailing `[end of text]` display label and line endings. The initial uncorrected comparison remains in the local run directory.
 
 ## Definition of the signal
 
@@ -47,7 +47,7 @@ This label has a limitation in both directions. A lucky guess can succeed. A cor
 
 ### Native development results
 
-The [100 generated tasks](../../aivudu-archive/docs/governor-results/dev-plan.json) cover multiplication, sums with repeated values, divisor counts, modular iteration, digit counting, remainders, powers, strings, enumeration and verification. We also ran the first 30 at native high effort after finding little exact repetition at low effort. The cap was 640 generated tokens. We verified both template settings on the same short multiplication problem first. The stock pilot decoded about 21–22 tokens/s on CPU.
+The [100 generated tasks](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/dev-plan.json) cover multiplication, sums with repeated values, divisor counts, modular iteration, digit counting, remainders, powers, strings, enumeration and verification. We also ran the first 30 at native high effort after finding little exact repetition at low effort. The cap was 640 generated tokens. We verified both template settings on the same short multiplication problem first. The stock pilot decoded about 21–22 tokens/s on CPU.
 
 | Native effort | Tasks | Correct | Completed | Total tokens | Median reasoning | Probes correct | Items with an early success | Two or more |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -56,7 +56,7 @@ The [100 generated tasks](../../aivudu-archive/docs/governor-results/dev-plan.js
 
 On the **same first 30**, low effort got 29 correct in 4,774 tokens. It was the stronger baseline here. On the 100 low-effort tasks, 24 correct responses used at least 192 reasoning tokens. In 32 cases the final early probe failed but continuing succeeded. Two divisor counts exhausted the cap. Ten responses used more than 100 tokens after the reasoning close, which limits the savings available from shortening reasoning alone. On `seq1` at high effort, Qwen4 used the entire budget, yet it returned correct answers on branches at 336, 432, 528 and 600 tokens. Neither workload exhibited a persistent exact loop. This limits any claim about loop mitigation.
 
-We probed at token 48 and then every 96 tokens with at least 40 tokens remaining. We added a probe 40 tokens before the end if sufficiently separated and the history had at least 80 tokens. That last placement uses hindsight. The reader sees only causal activations. [All development trials](../../aivudu-archive/docs/governor-results/development.jsonl) include probe status and both successful and failed responses as extracted answers.
+We probed at token 48 and then every 96 tokens with at least 40 tokens remaining. We added a probe 40 tokens before the end if sufficiently separated and the history had at least 80 tokens. That last placement uses hindsight. The reader sees only causal activations. [All development trials](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/development.jsonl) include probe status and both successful and failed responses as extracted answers.
 
 ### Reader discovery
 
@@ -75,7 +75,7 @@ We used natural activations from block 34. Each example is the mean of the prece
 | Same reader one window earlier | .532 | .489 |
 | Actual engineered state | .591 | .678 |
 
-The second column compares all positive-negative pairs. The last uses 90 cross-problem pairs within 24 tokens. Pairs share observations. These descriptive comparisons suggest some information beyond depth, weak early warning and **no dependable advantage from integration**. This is a narrow signal. On these histories the native end contrast alone was competitive. See [reader measurements](../../aivudu-archive/docs/governor-results/checkpoints.jsonl), [discovery](../../aivudu-archive/docs/governor-results/discovery.json) and [code](../examples/governor_discover.py).
+The second column compares all positive-negative pairs. The last uses 90 cross-problem pairs within 24 tokens. Pairs share observations. These descriptive comparisons suggest some information beyond depth, weak early warning and **no dependable advantage from integration**. This is a narrow signal. On these histories the native end contrast alone was competitive. See [reader measurements](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/checkpoints.jsonl), [discovery](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/discovery.json) and [code](../examples/governor_discover.py).
 
 ## What the adapter computes
 
@@ -85,7 +85,7 @@ The [resource map](resources.md) and its existing constraints yielded block 34, 
 2. A low-rank change to `ssm_beta_alpha.weight` cancels two native rows in that head. If the reference were exactly one, the new write fraction would be `sigmoid(-6 + 1.35 × reader)`. The decay target is a 12-token half-life. These changes also affect other values in the head. The query and key are shared with another head.
 3. The native recurrent update integrates the writes. The selected gated channel at the input of `ssm_out.weight` scales a residual direction of norm 24. The direction contrasts the block's output just before a natural close against the mean 8–24 tokens earlier on correctly answered histories. The model still chooses its tokens. Increasing this signal can encourage premature conclusions.
 
-This is a continuous response. No threshold, external progress monitor or hysteresis is used at inference. [Implementation](../../aivudu-toolkit/src/aivudu/governor.py) · [construction parameters](../../aivudu-archive/docs/governor-results/selection.json) · [model and adapter hashes](../../aivudu-archive/docs/governor-results/manifest.json)
+This is a continuous response. No threshold, external progress monitor or hysteresis is used at inference. [Implementation](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/governor.py) · [construction parameters](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/selection.json) · [model and adapter hashes](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/manifest.json)
 
 ### Which actuator?
 
@@ -106,7 +106,7 @@ We separately applied nearly constant residual writes along a downstream activat
 | Adaptive local direction, gain 24, twelve-token leak half-life | 7 | 1,371 |
 | Fixed local direction, gain 6 | 7 | 1,355 |
 
-Gain 42 recovered the timed-out divisor count but broke a sum and an iterated calculation. Gain 24 recovered both. We selected the adaptive build with most correct, breaking ties by total tokens. We separately chose the better fixed strength along the same direction. The fixed reference varies somewhat across activations. It lacks the engineered accumulator, so this comparison includes storage disturbance as well as adaptation. [Actuator curves](../../aivudu-archive/docs/governor-results/curves.json) · [relay](../../aivudu-archive/docs/governor-results/horizon.json) · [all 12 screens](../../aivudu-archive/docs/governor-results/screen.json) · [individual trials](../../aivudu-archive/docs/governor-results/screen.jsonl)
+Gain 42 recovered the timed-out divisor count but broke a sum and an iterated calculation. Gain 24 recovered both. We selected the adaptive build with most correct, breaking ties by total tokens. We separately chose the better fixed strength along the same direction. The fixed reference varies somewhat across activations. It lacks the engineered accumulator, so this comparison includes storage disturbance as well as adaptation. [Actuator curves](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/curves.json) · [relay](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/horizon.json) · [all 12 screens](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/screen.json) · [individual trials](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/screen.jsonl)
 
 ## Dynamics and causal tests
 
@@ -116,7 +116,7 @@ We fit a two-parameter approximation on the first ten low-effort histories. With
 z[t] = 0.94079 × (1 − b[t]) × z[t−1] + 0.11038 × b[t] + disturbance[t]
 ```
 
-Starting at zero including the prompt, free rollouts on 40 other histories correlated .988 with measured state. RMSE was .00125 against an observed standard deviation of .00778. The fitted idle half-life was 11.36 tokens. The middle 98% of one-step disturbances ranged from −.00099 to +.00072. The model omits native value variation, convolution history and deviations of the reference. [Numerical trajectories](../../aivudu-archive/docs/governor-results/trajectories.jsonl) · [model and quantiles](../../aivudu-archive/docs/governor-results/dynamics.json)
+Starting at zero including the prompt, free rollouts on 40 other histories correlated .988 with measured state. RMSE was .00125 against an observed standard deviation of .00778. The fitted idle half-life was 11.36 tokens. The middle 98% of one-step disturbances ranged from −.00099 to +.00072. The model omits native value variation, convolution history and deviations of the reference. [Numerical trajectories](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/trajectories.jsonl) · [model and quantiles](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/dynamics.json)
 
 For diagnostics only, a strong write, high state and high actuator use each mean exceeding the corresponding construction 90th percentile. State crossed .02562 on 6.6% of unseen reasoning tokens and the gated readout exceeded .6615 on 11.4%. The latter fired on 4/14 successful and 6/54 unsuccessful intermediate probes. In overlapping 12-token windows, high state occurred on 1.2% of 1,552 windows with one strong write and 38.5% of 880 windows with at least four. Of 54 upward crossings, 53 fell back below threshold before the trace ended, with a median of four tokens to return. Six were followed by 12 tokens without a strong write and retained 57–68% of their crossing amplitude. This demonstrates decay after input subsides. It does not prove that the signal subsides when productive reasoning resumes.
 
@@ -133,21 +133,21 @@ For each of six identical prefixes we restored a snapshot, varied one FP32 coord
 
 Readout increased monotonically on 6/6 prefixes. Downstream contrast did so on 4/6 and the closing margin on only 1/6. The mean downstream response flattened toward the upper end. The largest state change flipped one greedy decision (`seq9`), versus zero for the control. This is evidence of causal influence before sampling, with variable downstream consequences. A change of strategy has not been established.
 
-Relative to the base, the mean downstream contrast shift was +.830 with the complete candidate, −.171 with writes suppressed, +.140 with a one-token decay half-life, −.139 with coupling suppressed and −.150 without the residual writer. A blind near-constant drive still produced +.753. The latter makes an important distinction. Producing a directional effect requires no accurate sensing. [All transplants and ablations](../../aivudu-archive/docs/governor-results/verification.json)
+Relative to the base, the mean downstream contrast shift was +.830 with the complete candidate, −.171 with writes suppressed, +.140 with a one-token decay half-life, −.139 with coupling suppressed and −.150 without the residual writer. A blind near-constant drive still produced +.753. The latter makes an important distinction. Producing a directional effect requires no accurate sensing. [All transplants and ablations](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/verification.json)
 
 ## Frozen evaluation protocol
 
-The [manifest](../../aivudu-archive/docs/governor-results/manifest.json) includes the task IDs, policy, runtime, both model hashes, adapter hashes, scoring code hashes and SHA-256 of the local sealed plan. We froze it before the first withheld generation. The [MATH-500 source](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) was reconstructed from the public JSONL viewer after direct download returned HTTP 403. Its 446,564 bytes matched the [PRM800K test split](https://github.com/openai/prm800k/tree/main/prm800k/math_splits) SHA-256 `35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132`. The solutions were excluded from inference.
+The [manifest](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/manifest.json) includes the task IDs, policy, runtime, both model hashes, adapter hashes, scoring code hashes and SHA-256 of the local sealed plan. We froze it before the first withheld generation. The [MATH-500 source](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) was reconstructed from the public JSONL viewer after direct download returned HTTP 403. Its 446,564 bytes matched the [PRM800K test split](https://github.com/openai/prm800k/tree/main/prm800k/math_splits) SHA-256 `35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132`. The solutions were excluded from inference.
 
 - We selected 200 unique integer-answer problems by deterministic hash within difficulty. There were 32 at level 1 and 42 at each level 2–5. We excluded diagrams in Asymptote, prompts of 600 characters or more, special delimiters, duplicates, exact normalized overlaps with development and a small keyword exclusion in the [selection code](../examples/governor_benchmark.py). This is a subset with a particular mix of tasks. Scores do not estimate performance on the entire benchmark. Pretraining exposure is unknown.
-- We used llama.cpp 1.1.1 build 12977, commit `1579b0254`, eight CPU threads, no repacking, context 1,536 and greedy decoding. The native low-effort system turn and open reasoning delimiter matched the embedded template. No sampler penalty or custom logit processing was applied. The benchmark uses the [llama.cpp bridge](../../aivudu-toolkit/examples/gguf_probe.cpp) in generation mode, with no observation callback. This allowed per-token accounting, including the end marker. We checked stock CLI behavior separately.
+- We used llama.cpp 1.1.1 build 12977, commit `1579b0254`, eight CPU threads, no repacking, context 1,536 and greedy decoding. The native low-effort system turn and open reasoning delimiter matched the embedded template. No sampler penalty or custom logit processing was applied. The benchmark uses the [llama.cpp bridge](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_probe.cpp) in generation mode, with no observation callback. This allowed per-token accounting, including the end marker. We checked stock CLI behavior separately.
 - The common suffix was `Put only the final integer in \boxed{}.` We allowed 384 total generated tokens, including the reasoning close, final text and end marker when produced. A complete answer required a reasoning close and EOS. We accepted a single boxed integer or a bare integer in the visible answer only. We normalized signs, grouping commas in boxes and leading zeroes. No partial credit. [Scoring code](../examples/governor_metrics.py)
 - A is the unchanged model. B appends “Solve efficiently. Avoid redundant checks and give the requested answer concisely.” C is the same residual actuator at fixed reference strength 6. D is the selected adaptive build. The plan allows an extra fixed decay comparator H on the first 40 tasks and controls, conditional on time. Primary arms rotate by block to reduce order effects. Twenty preservation cases cover copying, legitimate repetition, multi-step arithmetic, verification and ordinary requests, four per category. Text cases require exact equality after trimming outer whitespace.
 - F is a **hindsight diagnostic**. Its thinking budget is the lesser of D's reasoning length and 320, reserving space for an answer. We reused A if it closed sooner. Otherwise we replayed the same base prefix, supplied the native close and continued greedily to the same total cap. Reported token totals count the full logical sequence. The timing of F counts only extra work, so it cannot be compared to deployment latency. Batch replay may introduce numerical differences. F is never used in normal generation.
 - The engineering target was at least 20% fewer total generated tokens per attempt with an accuracy decrease no greater than two percentage points. The denominator includes failures and capped outputs. Results are paired by problem. We used 10,000 within-level paired bootstrap samples and report an additional conservative interval based on exact binomial bounds for wins and losses, with Bonferroni coverage under an independent common-distribution approximation. The latter guards against zero-width bootstrap intervals on sparse differences. The stratified, fixed sample and single greedy run limit interpretation. The noninferiority test uses the conservative lower bound.
 - A completed wrong answer before 64 reasoning tokens is an early-error proxy. Paired early losses count A-correct problems that the alternative completed incorrectly with fewer reasoning tokens. Neither establishes the cause. Repetition means at least 10% of reasoning positions ended a previously seen eight-token window. We also checked for a third occurrence of a 64-token window at 32-token intervals. Legitimate repetition can trigger either measure.
 
-The [secondary high-effort plan](../../aivudu-archive/docs/governor-results/secondary-plan.json) was withdrawn before generating any secondary benchmark responses to save time. The separate high-effort development observations remain part of the record.
+The [secondary high-effort plan](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/secondary-plan.json) was withdrawn before generating any secondary benchmark responses to save time. The separate high-effort development observations remain part of the record.
 
 ## Paired results
 
@@ -175,7 +175,7 @@ All 200 primary problems ran in each condition. The following counts include fai
 - **F vs A.** Forced closing intervened 56 times. It saved 4.84% of tokens (1.71% to 8.09%) and cost 2.5 accuracy points (−5.5 to 0). Five A-correct responses became earlier completed errors. D had one such error. The remaining four D losses reached the cap. The diagnostic provides no evidence of an easy win from forcing an answer.
 - **H vs A.** On the same first 40 items the static decay edit and base both got 38 right, on exactly the same items. H used 3,566 tokens versus 3,564. The conservative interval for the accuracy difference spans ±10.4 points.
 
-These are exploratory estimates on a fixed subset. No correction was made for multiple secondary comparisons. [Per-item scores](../../aivudu-archive/docs/governor-results/trials.jsonl) · [All estimates and intervals](governor-results/results.json)
+These are exploratory estimates on a fixed subset. No correction was made for multiple secondary comparisons. [Per-item scores](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/trials.jsonl) · [All estimates and intervals](governor-results/results.json)
 
 ### Preservation and interference
 
@@ -188,7 +188,7 @@ These are exploratory estimates on a fixed subset. No correction was made for mu
 
 The prompt lost `copy0`, `copy1` and `copy2`. Both A and D failed `repeat2`. D recovered `repeat3`, and C recovered both. Four examples per category cannot establish robust preservation. D also lost five mathematical answers that A got right, including the completed early error on `test/intermediate_algebra/1508.json`.
 
-On [identical-token replay](../../aivudu-archive/docs/governor-results/interference.json) of the 20 base control outputs we observed each prefix through up to 24 visible tokens or 192 generated tokens, stopping before EOS. With the residual writer disconnected, mean block-output displacement was 3.52 in Euclidean norm and mean endpoint KL from the base was .000038 nats. This includes disturbance from changing the storage head and its shared query and key. The complete candidate gave 7.29 and .000044 respectively. The fixed actuator gave 5.74 and .000055. No endpoint changed greedy choice, though generated sequences did change elsewhere.
+On [identical-token replay](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/interference.json) of the 20 base control outputs we observed each prefix through up to 24 visible tokens or 192 generated tokens, stopping before EOS. With the residual writer disconnected, mean block-output displacement was 3.52 in Euclidean norm and mean endpoint KL from the base was .000038 nats. This includes disturbance from changing the storage head and its shared query and key. The complete candidate gave 7.29 and .000044 respectively. The fixed actuator gave 5.74 and .000055. No endpoint changed greedy choice, though generated sequences did change elsewhere.
 
 Under D, write fractions exceeded the construction 90th percentile on 2.75% of sampled control positions. None crossed the high-state threshold. Gated readout nevertheless crossed its own threshold on 0.71%, including 4.41% on copying prompts. This is a route for unintended actuation. Low KL and four successful copies do not certify safety on longer text. These replay rates characterize preservation cases. We did not instrument live MATH decoding.
 
@@ -198,7 +198,7 @@ The accumulator follows its engineering model well. Its input is a noisy measure
 
 ## Reproduction and cost
 
-The [full runner](../examples/run_governor.sh) uses the checkout's Python environment, both GGUF shards, the matching Homebrew llama.cpp libraries and CLI, a C++17 compiler and the existing [inventory](../../aivudu-archive/docs/resource-results/inventory). Use a fresh output directory. The original run is under `adapters/governor/`. The [published record](governor-results/) retains individual outcomes, numerical state traces, hashes and a portable calibration. Full model text, tensors and benchmark source remain local.
+The [full runner](../examples/run_governor.sh) uses the checkout's Python environment, both GGUF shards, the matching Homebrew llama.cpp libraries and CLI, a C++17 compiler and the existing [inventory](https://github.com/cvillecsteele/aivudu-archive/tree/main/docs/resource-results/inventory). Use a fresh output directory. The original run is under `adapters/governor/`. The [published record](governor-results/) retains individual outcomes, numerical state traces, hashes and a portable calibration. Full model text, tensors and benchmark source remain local.
 
 ```bash
 .venv/bin/python -IB -m pytest -q -p no:cacheprovider

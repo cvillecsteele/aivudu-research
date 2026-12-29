@@ -8,7 +8,7 @@ Aivudu helps an AI agent discover how to change a pretrained model’s behavior 
 
 The Qwen4 memory examples build reversible adapters without gradient training. Once built, they run locally in stock llama.cpp. The base checkpoint stays unchanged, and the investigating agent has no role at inference time.
 
-[Quickstart](#quickstart) · [Investigate a behavior](#investigate-a-behavior) · [Run an adapter](../aivudu-toolkit/docs/running.md) · [Evidence and limits](#current-state) · [Examples](../aivudu-toolkit/examples/README.md) · [API](../aivudu-toolkit/docs/api.md) · [Agent guide](AGENTS.md) · [Vision](docs/vision.md)
+[Quickstart](#quickstart) · [Investigate a behavior](#investigate-a-behavior) · [Run an adapter](https://github.com/cvillecsteele/aivudu/blob/main/docs/running.md) · [Evidence and limits](#current-state) · [Examples](https://github.com/cvillecsteele/aivudu/blob/main/examples/README.md) · [API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md) · [Agent guide](AGENTS.md) · [Vision](docs/vision.md)
 
 ## Why a cognitive ecology?
 
@@ -27,14 +27,14 @@ python examples/measure_coupling.py
 python examples/workshop.py
 ```
 
-- **Inspect an interaction.** [Measure coupling](../aivudu-toolkit/examples/measure_coupling.py) rescores recorded traces. Increasing one stored value increased the amount written to a second memory in all 20 histories. Expect `coupling.status` to be `verified` **and** `silent-source` to appear in `failed_controls`. Even after removing the added connection, [the model’s existing connections carried some of the signal](docs/dynamics.md#b-and-c-sampled-gain-and-coupling).
-- **Build a mechanism.** [Workshop](../aivudu-toolkit/examples/workshop.py) uses saved observations to compile the permit rule into a GGUF adapter. Its JSON should report `"matches_reference": true`. This checks the adapter bytes. Running the model requires [the checkpoint and an inference runtime](../aivudu-toolkit/docs/running.md).
+- **Inspect an interaction.** [Measure coupling](https://github.com/cvillecsteele/aivudu/blob/main/examples/measure_coupling.py) rescores recorded traces. Increasing one stored value increased the amount written to a second memory in all 20 histories. Expect `coupling.status` to be `verified` **and** `silent-source` to appear in `failed_controls`. Even after removing the added connection, [the model’s existing connections carried some of the signal](docs/dynamics.md#b-and-c-sampled-gain-and-coupling).
+- **Build a mechanism.** [Workshop](https://github.com/cvillecsteele/aivudu/blob/main/examples/workshop.py) uses saved observations to compile the permit rule into a GGUF adapter. Its JSON should report `"matches_reference": true`. This checks the adapter bytes. Running the model requires [the checkpoint and an inference runtime](https://github.com/cvillecsteele/aivudu/blob/main/docs/running.md).
 
 ## Program a memory in Python
 
 Give Qwen4 two bits of memory. One records whether a permit is active. The other records whether a workshop is open. **Opening the workshop requires a permit. Revoking the permit later leaves the workshop open.**
 
-After [installing Aivudu](#quickstart), you can build the same adapter as `workshop.py` in a Python session. The bundled calibration is specific to these events on `Qwen4-35B-A3B-Unbound-Q5_K_M`. [New events need new observations](../aivudu-toolkit/docs/api.md#using-fresh-observations).
+After [installing Aivudu](#quickstart), you can build the same adapter as `workshop.py` in a Python session. The bundled calibration is specific to these events on `Qwen4-35B-A3B-Unbound-Q5_K_M`. [New events need new observations](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#using-fresh-observations).
 
 ```python
 from hashlib import sha256
@@ -70,14 +70,14 @@ print(len(adapter), sha256(adapter).hexdigest() == WORKSHOP_SHA256)
 
 The reversed rule has only these two smoke checks. Its hash differs, and the original validation results apply only to the original adapter.
 
-Run the [complete example](../aivudu-toolkit/examples/workshop.py) to save either version. Both builds print JSON and refuse to overwrite an existing file.
+Run the [complete example](https://github.com/cvillecsteele/aivudu/blob/main/examples/workshop.py) to save either version. Both builds print JSON and refuse to overwrite an existing file.
 
 ```bash
 python examples/workshop.py --output workshop.gguf
 python examples/workshop.py --invert --output reversed.gguf
 ```
 
-See [the examples guide](../aivudu-toolkit/examples/README.md#compile-change-one-condition-run) for the exact prompts and runtime requirements. The [causal tests](#using-one-bit-to-write-another) check whether the permit actually controls the write.
+See [the examples guide](https://github.com/cvillecsteele/aivudu/blob/main/examples/README.md#compile-change-one-condition-run) for the exact prompts and runtime requirements. The [causal tests](#using-one-bit-to-write-another) check whether the permit actually controls the write.
 
 ## Investigate a behavior
 
@@ -95,7 +95,7 @@ The revised adapter removed scored British spellings from all 30 affected cases 
 
 ### Run a discovery experiment
 
-The [discovery API](../aivudu-toolkit/docs/api.md#behavioral-discovery) lets you choose what to measure and which experiments to run. These examples need both shards of the tested Qwen4 checkpoint, Metal, a C++17 compiler and llama.cpp headers and libraries under `/opt/homebrew`. The second also calls `llama-completion` on your path. Use separate output directories for new investigations.
+The [discovery API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#behavioral-discovery) lets you choose what to measure and which experiments to run. These examples need both shards of the tested Qwen4 checkpoint, Metal, a C++17 compiler and llama.cpp headers and libraries under `/opt/homebrew`. The second also calls `llama-completion` on your path. Use separate output directories for new investigations.
 
 ```bash
 export AIVUDU_MODEL="$HOME/models/Qwen4-35B-A3B-Unbound-Q5_K_M-00001-of-00002.gguf"
@@ -103,9 +103,9 @@ python examples/first_experiment.py adapters/first-experiment
 python examples/screen_to_adapter.py adapters/spelling-screen 28 30 32
 ```
 
-[The first experiment](../aivudu-toolkit/examples/first_experiment.py) compares a known spelling intervention with the base model, a change active only during the reply and random directions of equal size. It measures both word probabilities and generated spelling. Rerun with the same directory to reuse matching observations.
+[The first experiment](https://github.com/cvillecsteele/aivudu/blob/main/examples/first_experiment.py) compares a known spelling intervention with the base model, a change active only during the reply and random directions of equal size. It measures both word probabilities and generated spelling. Rerun with the same directory to reuse matching observations.
 
-[The second](../aivudu-toolkit/examples/screen_to_adapter.py) tests candidate sites against controls, compiles a candidate GGUF and compares the adapter with the original activation change on fresh contexts. The adapter approximates that change. Check its generated replies separately before drawing conclusions about behavior.
+[The second](https://github.com/cvillecsteele/aivudu/blob/main/examples/screen_to_adapter.py) tests candidate sites against controls, compiles a candidate GGUF and compares the adapter with the original activation change on fresh contexts. The adapter approximates that change. Check its generated replies separately before drawing conclusions about behavior.
 
 ### Choose a mechanism from the evidence
 
@@ -117,18 +117,18 @@ Other findings suggest different designs. These are candidates to test.
 |---|---|
 | A selective response at one site | A [reader and writer](#programming-interfaces) at that site |
 | Weak effects individually, a stronger effect together | A [coordinated edit at several sites](docs/discovery.md#what-was-discovered) |
-| A useful effect that also fires in the wrong context | A [conditional reader](../aivudu-toolkit/docs/api.md#protected-synthesis-and-subspace-capacity) or a [test of timing](../aivudu-toolkit/docs/api.md#the-five-instruments) |
+| A useful effect that also fires in the wrong context | A [conditional reader](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#protected-synthesis-and-subspace-capacity) or a [test of timing](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#the-five-instruments) |
 | The same event should mean different things depending on earlier events | A [latch](#a-bit-you-can-write-read-and-transplant) or a [conditional write](#using-one-bit-to-write-another) |
 | Observations should add up, fade or change the strength of a later response | [Accumulation, decay, inhibition, amplification or coupling](#from-bits-to-continuous-signals) |
 | Switching depends on which way a threshold was crossed | [Hysteresis](docs/dynamics.md#d-hysteresis) |
 
 ### How much discovery is enough?
 
-Start by specifying the behavior, what to preserve, how to score both and what you can afford to test. Check that the base model exhibits the problem. A useful prediction may be as simple as a [response curve](../aivudu-toolkit/docs/api.md#the-five-instruments) showing how much a stronger intervention changes both target and protected replies.
+Start by specifying the behavior, what to preserve, how to score both and what you can afford to test. Check that the base model exhibits the problem. A useful prediction may be as simple as a [response curve](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#the-five-instruments) showing how much a stronger intervention changes both target and protected replies.
 
 Once the evidence supports a design and lets you estimate the important risks, test that design on fresh cases. If observations disagree with predictions, investigate the gap. Installing one mechanism can change the inputs to another, so recheck them together.
 
-Save [findings and failed hypotheses](../aivudu-toolkit/docs/api.md#evidence-in-the-commons) with the checkpoint, runtime, adapter, measurement method and uncertainty. If no candidate meets the specification, report the limits of the search. Other mechanisms may still work.
+Save [findings and failed hypotheses](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#evidence-in-the-commons) with the checkpoint, runtime, adapter, measurement method and uncertainty. If no candidate meets the specification, report the limits of the search. Other mechanisms may still work.
 
 ## Current state
 
@@ -148,7 +148,7 @@ The [interference screen](docs/spectrum.md#family-holdout) took 8.7–9.5 second
 
 ## A bit you can write, read and transplant
 
-Before building the two-bit workshop, we tested a [single latch](docs/latch.md). The human brief suggested recurrent memory and required causal tests. A frontier model extended the [llama.cpp probe](../aivudu-toolkit/examples/gdn_capture.h), compared activity, decay and overwrite risk across 1,012 token positions and chose one recurrent coordinate in block 38, value head 29, value channel 55, key channel 73. It [solved linear systems](docs/latch.md#synthesis-and-causal-checks) on observed activations to recognize opening, closing and read events.
+Before building the two-bit workshop, we tested a [single latch](docs/latch.md). The human brief suggested recurrent memory and required causal tests. A frontier model extended the [llama.cpp probe](https://github.com/cvillecsteele/aivudu/blob/main/examples/gdn_capture.h), compared activity, decay and overwrite risk across 1,012 token positions and chose one recurrent coordinate in block 38, value head 29, value channel 55, key channel 73. It [solved linear systems](docs/latch.md#synthesis-and-causal-checks) on observed activations to recognize opening, closing and read events.
 
 Opening the workshop sets the bit. Closing it resets the bit. Ask “Name a color. Reply with one word.” and the rank-four adapter answers `blue` when open and `amber` otherwise. The prompt never states the rule. The weights encode it, and the current bit lives in recurrent memory until the sequence cache is cleared.
 
@@ -163,11 +163,11 @@ Qwen4 could have answered by attending to the earlier announcement. To test the 
 | Make an equally large change to a neighboring coordinate | 0/8 changed answers |
 | Disable the register reader after compiling the adapter | The SET value remained in memory, but the answer reverted to `amber` |
 
-**The single-coordinate swaps reversed the answer in 40/40 trials.** [Five clean sessions](../aivudu-archive/docs/latch-results/stock.json) also gave the expected answers in stock llama.cpp without a probe.
+**The single-coordinate swaps reversed the answer in 40/40 trials.** [Five clean sessions](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/stock.json) also gave the expected answers in stock llama.cpp without a probe.
 
 ### How reliable was the latch?
 
-With greedy decoding and reasoning off, [74 of 75 first reads](docs/latch.md#frozen-results) through 256 intervening tokens returned exactly the expected color followed by end of text. A repeated opening announcement [overwrote the bit with a negative value](../aivudu-archive/docs/latch-results/diagnostics.json). On unrelated requests, 19/20 generations matched the base through stop or 12 tokens. These small suites share wording and passages.
+With greedy decoding and reasoning off, [74 of 75 first reads](docs/latch.md#frozen-results) through 256 intervening tokens returned exactly the expected color followed by end of text. A repeated opening announcement [overwrote the bit with a negative value](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/diagnostics.json). On unrelated requests, 19/20 generations matched the base through stop or 12 tokens. These small suites share wording and passages.
 
 ## Using the bit to control a calculation
 
@@ -184,7 +184,7 @@ Both runs received the same arithmetic request.
 
 When the bit was set, the adapter initiated addition, let Qwen4 generate the sum, then handed that result back to Qwen4 for doubling. **Qwen4 supplied the digits.** The bit was already in memory before the first output token.
 
-The experiment used four construction pairs and two unseen sums, 8 + 9 and 21 + 46. Both SET runs produced the correct sum and double. Both RESET runs matched the base token for token. Swapping the bit switched the entire generated sequence in all four diagnostic runs. [Inspect the prompts, token IDs, stock outputs and swaps](../aivudu-archive/docs/latch-results/arithmetic.json).
+The experiment used four construction pairs and two unseen sums, 8 + 9 and 21 + 46. Both SET runs produced the correct sum and double. Both RESET runs matched the base token for token. Swapping the bit switched the entire generated sequence in all four diagnostic runs. [Inspect the prompts, token IDs, stock outputs and swaps](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/arithmetic.json).
 
 ## Using one bit to write another
 
@@ -216,7 +216,7 @@ In one experiment, “The observation supports the hypothesis.” added to a sto
 | Couple | Setting the first accumulator to five successive values produced five strictly ordered changes in the second in 20/20 histories. Removing the added relay left some influence through the model’s existing connections. |
 | Hysteresis | At the same intermediate input, the latch retained opposite states in 20/20 controlled pairs. With ordinary text driving the entire sequence, it reached the intended final state in 14/20 histories. |
 
-**Storing a value and reporting it are separate engineering problems.** The [accumulator readout](../aivudu-archive/docs/dynamics-results/balance-stock.json) correctly answered `gold` for positive and `iron` for negative in all six stock llama.cpp trials. The [hysteresis readout](../aivudu-archive/docs/dynamics-results/stock.json) always answered `gold` and disrupted all six unrelated generations tested. The [full report](docs/dynamics.md#preservation-and-scope) separates changes to memory, internal signals and generated text.
+**Storing a value and reporting it are separate engineering problems.** The [accumulator readout](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/dynamics-results/balance-stock.json) correctly answered `gold` for positive and `iron` for negative in all six stock llama.cpp trials. The [hysteresis readout](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/dynamics-results/stock.json) always answered `gold` and disrupted all six unrelated generations tested. The [full report](docs/dynamics.md#preservation-and-scope) separates changes to memory, internal signals and generated text.
 
 ## Can a model regulate its own reasoning?
 
@@ -239,13 +239,13 @@ A two-parameter model predicted the stored value on 40 unseen development histor
 
 ### Rebuild the governor
 
-From the checkout with Aivudu installed, use a fresh output path. This command reconstructs the tested 362,112-byte GGUF from [saved calibration](../aivudu-archive/docs/governor-results/calibration.npz) on CPU without loading the 35B model.
+From the checkout with Aivudu installed, use a fresh output path. This command reconstructs the tested 362,112-byte GGUF from [saved calibration](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/calibration.npz) on CPU without loading the 35B model.
 
 ```bash
 python examples/governor_rebuild.py /tmp/governor.gguf
 ```
 
-[Run it in stock llama.cpp](docs/governor.md#rebuild-and-run) · [Build a different governor in Python](../aivudu-toolkit/docs/api.md#reasoning-governor) · [Paired results and forced-close control](docs/governor.md#paired-results) · [Individual trials](../aivudu-archive/docs/governor-results/trials.jsonl) · [Reproduce the study](docs/governor.md#reproduction-and-cost)
+[Run it in stock llama.cpp](docs/governor.md#rebuild-and-run) · [Build a different governor in Python](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#reasoning-governor) · [Paired results and forced-close control](docs/governor.md#paired-results) · [Individual trials](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/governor-results/trials.jsonl) · [Reproduce the study](docs/governor.md#reproduction-and-cost)
 
 ## Try the latch
 
@@ -263,7 +263,7 @@ examples/try_gguf.sh "$model" "$opened"$'\n'"$question" "$adapter"
 examples/try_gguf.sh "$model" "$opened"$'\n'"$closed"$'\n'"$question" "$adapter"
 ```
 
-Expect `amber`, `blue`, then `amber`. Each command starts a fresh session. The [shell helper](../aivudu-toolkit/examples/try_gguf.sh) applies the same reasoning-off chat template to each prompt. Omit the adapter argument for a base comparison. To roll back in a persistent client, unload the adapter and clear the conversation cache.
+Expect `amber`, `blue`, then `amber`. Each command starts a fresh session. The [shell helper](https://github.com/cvillecsteele/aivudu/blob/main/examples/try_gguf.sh) applies the same reasoning-off chat template to each prompt. Omit the adapter argument for a base comparison. To roll back in a persistent client, unload the adapter and clear the conversation cache.
 
 ## Reproduce the experiment
 
@@ -309,21 +309,21 @@ Aivudu combines activation observation, analytical synthesis, counterfactual rep
 
 | Task | Implementation | Entry points |
 |---|---|---|
-| Observe, perturb and evaluate a behavior | [Discovery instruments](../aivudu-toolkit/docs/api.md#the-five-instruments) | `lab.Runner`, `observe`, `contrast`, `perturb`, `screen`, `evaluate`, `lab.export` |
+| Observe, perturb and evaluate a behavior | [Discovery instruments](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#the-five-instruments) | `lab.Runner`, `observe`, `contrast`, `perturb`, `screen`, `evaluate`, `lab.export` |
 | Check interference and composition | [Spectrum API and results](docs/spectrum.md) | `InterferenceSpectrum`, `Case`, `StateCheck`, `baseline`, `assess`, `composition` |
-| Discover how to change a behavior | [Discovery API](../aivudu-toolkit/docs/api.md#behavioral-discovery) | `Specification`, `Session`, `Budget`, `Evidence` |
-| Protect native behavior and track subspace capacity | [Subspace API](../aivudu-toolkit/docs/api.md#protected-synthesis-and-subspace-capacity) | `Subspace`, `fit_reader`, `ResourceMap.reserve`, `occupied`, `capacity` |
-| Build an internal reasoning governor | [Governor API](../aivudu-toolkit/docs/api.md#reasoning-governor) | `discover_signal`, `synthesize_governor`, `horizon_shift` |
-| Engineer and check continuous state | [Dynamics API](../aivudu-toolkit/docs/api.md#dynamical-primitives) | `accumulate`, `decay`, `inhibit`, `amplify`, `couple`, `hysteresis` |
-| Observe and intervene in Qwen4 | [CPU probe](../aivudu-toolkit/examples/qwen4_probe.py) | `layer`, `step`, `dump`, `patch` |
-| Discover, characterize and allocate resources | [Resource API](../aivudu-toolkit/docs/api.md#qwen4-resource-discovery-and-allocation) | `ResourceMap.discover`, `characterize`, `discover_paths`, `verify_path`, `allocate_register` |
-| Discover, write and inspect a register | [aivudu.latch](../aivudu-toolkit/src/aivudu/latch.py) | `discover_registers`, `compile_latch`, `Register.trajectory`, `Latch.reader` |
-| Compose registers and condition a write | [aivudu.composition](../aivudu-toolkit/src/aivudu/composition.py) | `compose_factors`, `expose_on_event`, `conditional_write`, `write_response` |
+| Discover how to change a behavior | [Discovery API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#behavioral-discovery) | `Specification`, `Session`, `Budget`, `Evidence` |
+| Protect native behavior and track subspace capacity | [Subspace API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#protected-synthesis-and-subspace-capacity) | `Subspace`, `fit_reader`, `ResourceMap.reserve`, `occupied`, `capacity` |
+| Build an internal reasoning governor | [Governor API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#reasoning-governor) | `discover_signal`, `synthesize_governor`, `horizon_shift` |
+| Engineer and check continuous state | [Dynamics API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#dynamical-primitives) | `accumulate`, `decay`, `inhibit`, `amplify`, `couple`, `hysteresis` |
+| Observe and intervene in Qwen4 | [CPU probe](https://github.com/cvillecsteele/aivudu/blob/main/examples/qwen4_probe.py) | `layer`, `step`, `dump`, `patch` |
+| Discover, characterize and allocate resources | [Resource API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#qwen4-resource-discovery-and-allocation) | `ResourceMap.discover`, `characterize`, `discover_paths`, `verify_path`, `allocate_register` |
+| Discover, write and inspect a register | [aivudu.latch](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/latch.py) | `discover_registers`, `compile_latch`, `Register.trajectory`, `Latch.reader` |
+| Compose registers and condition a write | [aivudu.composition](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/composition.py) | `compose_factors`, `expose_on_event`, `conditional_write`, `write_response` |
 | Connect the register to another operation | [Arithmetic example](examples/latch_call.py) | `with_read_port`, `compile_handshake`, `gguf` |
-| Dispatch by intent or hand off between native spans | [Dispatch](../aivudu-toolkit/src/aivudu/dispatch.py) and [handshake](../aivudu-toolkit/src/aivudu/handshake.py) | `compile_dispatch`, `calibrate_entry`, `compile_handshake`, `audit` |
-| Run an adapter in llama.cpp or oMLX | [Guide](../aivudu-toolkit/docs/running.md) | `export_mlx` converts a Qwen4 GGUF for oMLX |
-| Serialize one or more low-rank projections | [GGUF export](../aivudu-toolkit/src/aivudu/gguf.py) | `output_factors`, `output_gguf`, `lora_gguf` |
-| Compose, replay and verify Qwen3 edits | [MLX API guide](../aivudu-toolkit/docs/api.md) | `Compiler`, `compose`, `inhibit`, `guard`, `compile_policy`, `compile_sequence`, `Replay`, `compare` |
+| Dispatch by intent or hand off between native spans | [Dispatch](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/dispatch.py) and [handshake](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/handshake.py) | `compile_dispatch`, `calibrate_entry`, `compile_handshake`, `audit` |
+| Run an adapter in llama.cpp or oMLX | [Guide](https://github.com/cvillecsteele/aivudu/blob/main/docs/running.md) | `export_mlx` converts a Qwen4 GGUF for oMLX |
+| Serialize one or more low-rank projections | [GGUF export](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/gguf.py) | `output_factors`, `output_gguf`, `lora_gguf` |
+| Compose, replay and verify Qwen3 edits | [MLX API guide](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md) | `Compiler`, `compose`, `inhibit`, `guard`, `compile_policy`, `compile_sequence`, `Replay`, `compare` |
 
 ### Earlier Qwen4 experiments
 
@@ -337,11 +337,11 @@ Set `model` to the first shard as in [Try the latch](#try-the-latch) and use fre
 | [Multiline handoff](docs/handshake.md#multiline-handoffs-on-unseen-inputs) | Failed the full suite. 3/5 correct lists, 2/3 controls unchanged | `python examples/gguf_multiline.py "$model" adapters/multiline --keep-candidate` |
 | [Explicit invocation](docs/invocation.md) | 5/5 fresh requests plus one previous failure, 9/9 controls unchanged | `python examples/gguf_invocation.py "$model" adapters/invocation` |
 
-Use the [invocation-aware server check](../aivudu-toolkit/examples/check_invocation.py) for aLoRA. A client that ignores invocation metadata may apply the adapter unconditionally.
+Use the [invocation-aware server check](https://github.com/cvillecsteele/aivudu/blob/main/examples/check_invocation.py) for aLoRA. A client that ignores invocation metadata may apply the adapter unconditionally.
 
 ### Qwen3 on Apple silicon
 
-The [MLX compiler](../aivudu-toolkit/docs/api.md) targets `mlx-community/Qwen3-4B-Instruct-2507-4bit`. It supports activation tracing, attention and MLP edits, literal responses, ordered fields and tool-name routing. The examples require Metal. The [download script](../aivudu-toolkit/fetch_model.sh) resumes interrupted downloads and verifies the pinned weight file.
+The [MLX compiler](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md) targets `mlx-community/Qwen3-4B-Instruct-2507-4bit`. It supports activation tracing, attention and MLP edits, literal responses, ordered fields and tool-name routing. The examples require Metal. The [download script](https://github.com/cvillecsteele/aivudu/blob/main/fetch_model.sh) resumes interrupted downloads and verifies the pinned weight file.
 
 ```bash
 uv pip install -e '.[mlx,dev]'
@@ -351,4 +351,4 @@ python examples/router.py model adapters/navigation
 python examples/literal.py model adapters/literal
 ```
 
-Use fresh output directories. The sequence and router examples export research candidates. The literal example requires a passing verification report by default. The [API guide](../aivudu-toolkit/docs/api.md) covers screening, exact replay, export and rollback.
+Use fresh output directories. The sequence and router examples export research candidates. The literal example requires a passing verification report by default. The [API guide](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md) covers screening, exact replay, export and rollback.

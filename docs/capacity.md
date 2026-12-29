@@ -4,7 +4,7 @@ The [American spelling adapter](discovery.md#interference) reworded every open-e
 
 **Interference fell by about half at matched strength, and the sealed test passed. The gain came from new protection evidence. The new algebra added nothing measurable.** Aivudu's existing ridge solver, given the same evidence, did equally well. The adapter still fails the original spelling specification on explicit British requests.
 
-[Spelling](#a-spelling) · [Second memory](#b-a-second-memory) · [Capacity](#capacity-measurements) · [Questions](#the-five-questions) · [Limits](#limits) · [Reproduce](#reproduce) · [API](../../aivudu-toolkit/docs/api.md#protected-synthesis-and-subspace-capacity)
+[Spelling](#a-spelling) · [Second memory](#b-a-second-memory) · [Capacity](#capacity-measurements) · [Questions](#the-five-questions) · [Limits](#limits) · [Reproduce](#reproduce) · [API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#protected-synthesis-and-subspace-capacity)
 
 ## What already existed
 
@@ -24,7 +24,7 @@ Every arm edits blocks 28, 30 and 32 by rank one each, with identical writers an
 
 ## A. Spelling
 
-The [seal](../../aivudu-archive/docs/capacity-results/seal.json) fixed 130 new cases, the adapters, strength 0.3 and the rule before any of them ran. The primary metric is the share of answer tokens whose next-token choice differs from the base model **on identical histories**, in 40 contexts that need no correction. Success required at least 30% less than the existing method at the same strength, with at most 5 points less American spelling.
+The [seal](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/capacity-results/seal.json) fixed 130 new cases, the adapters, strength 0.3 and the rule before any of them ran. The primary metric is the share of answer tokens whose next-token choice differs from the base model **on identical histories**, in 40 contexts that need no correction. Success required at least 30% less than the existing method at the same strength, with at most 5 points less American spelling.
 
 | Arm | Changed next tokens | KL, nats per token | British / American words | Reduction vs. existing 0.3 (95% interval) | Verdict |
 |---|---:|---:|---:|---:|---|
@@ -54,7 +54,7 @@ Against the published adapter the soft arm changed 60% fewer tokens. Part of tha
 - **Disturbance, divergence and damage are different.** Next-token choices changed 2.8% of the time under the soft arm, yet 35 of 40 answers still ended up worded differently. One early change is enough.
 - **We found no loss of quality.** Blind judges compared 75 changed answers with the base. The soft arm won 8, lost 7 and tied 20. The published adapter won 10, lost 7 and tied 23. The judges were language models, answers were truncated and base answers repeat, so small effects could be missed.
 - **The adapter is quieter, not dormant.** A linear reader separates contexts imperfectly, with AUC 0.72–0.90 per token.
-- **It is not ready to replace the published adapter.** It followed 14 of 16 explicit British requests, below the original 95% criterion. It also produced 0.75 times as many scored words as the base, below the original 0.90. Capacity settlement therefore recorded its claim as [failed](../../aivudu-archive/docs/capacity-results/commons.json).
+- **It is not ready to replace the published adapter.** It followed 14 of 16 explicit British requests, below the original 95% criterion. It also produced 0.75 times as many scored words as the base, below the original 0.90. Capacity settlement therefore recorded its claim as [failed](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/capacity-results/commons.json).
 
 ### Development curve
 
@@ -124,7 +124,7 @@ The stored basis changed the result and nearly matched full recapture. It cut fa
 
 ## Mathematical checks
 
-[Tests](../../aivudu-toolkit/tests/test_subspaces.py) cover the exact constraint, basis orthogonality, compression error, joins without the original rows, infeasible targets and capacity states. Hard readers respond at numerical zero to protected directions. Compressed directions and unseen inputs carry no guarantee. No dense projector is formed.
+[Tests](https://github.com/cvillecsteele/aivudu/blob/main/tests/test_subspaces.py) cover the exact constraint, basis orthogonality, compression error, joins without the original rows, infeasible targets and capacity states. Hard readers respond at numerical zero to protected directions. Compressed directions and unseen inputs carry no guarantee. No dense projector is formed.
 
 The design draws on [AlphaEdit](https://arxiv.org/abs/2410.02355) for solving inside a projector and on incremental-basis methods for joins. Several related methods need training and were not used. Their projection theorems also cover only inputs inside the stored span.
 
@@ -145,7 +145,7 @@ Subspace estimation and synthesis ran on CPU and were not metered separately. Ag
 
 ## Limits
 
-- One checkpoint, greedy decoding, reasoning off. Main runs used Metal. A [stock CPU check](../../aivudu-archive/docs/capacity-results/stock.json) covered eleven short runs, including the interlock stacked with each second adapter. It is a loading and smoke test. The first version of the two stacked runs repeated `--lora`, which loads only the last adapter. They were rerun correctly and gave the same answers.
+- One checkpoint, greedy decoding, reasoning off. Main runs used Metal. A [stock CPU check](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/capacity-results/stock.json) covered eleven short runs, including the interlock stacked with each second adapter. It is a loading and smoke test. The first version of the two stacked runs repeated `--lora`, which loads only the last adapter. They were rerun correctly and gave the same answers.
 - The protected contexts resemble the test contexts in type, though not in topic. Other kinds of text may be disturbed more.
 - The three spelling sites came from earlier work. Six other blocks were captured, and a preliminary look at one found no clear advantage. No systematic search for a better site was made.
 - The scored spelling sample is small: 32 words from the base. The interval for hard protection runs from 60% to 100% American.
@@ -168,4 +168,4 @@ A full run needs both shards, llama.cpp build 12977, Metal, the [discovery run](
 - [capacity_compose.py](../examples/capacity_compose.py): `final existing existing-0.3 soft-0.3 hard-0.3`.
 - [capacity_second.py](../examples/capacity_second.py): `collect`, `second`, `install 0.8 1.0`, `freeze`, `final`, `remember`, `recall 1.0`, `reuse native@0.8 native@1.0 existing@0.8 recall@1.0 recall-random@1.0`, `close`.
 
-The [sealed runner](../../aivudu-archive/docs/capacity-results/capacity_run.sealed.py.txt) is preserved because later stages were added to the same file. The published [inventory](../../aivudu-archive/docs/capacity-results/commons.json) names the full bases by digest. The arrays take 47 MB and stay local.
+The [sealed runner](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/capacity-results/capacity_run.sealed.py.txt) is preserved because later stages were added to the same file. The published [inventory](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/capacity-results/commons.json) names the full bases by digest. The arrays take 47 MB and stay local.

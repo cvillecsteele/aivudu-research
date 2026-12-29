@@ -4,11 +4,11 @@ Aivudu compares an adapter with a reference on the same prompts. The report sepa
 
 **Use the quick screen to find examples worth debugging.** In a small family holdout, it caught the only adapter with losses on the separate audit and flagged one more. A random panel gave the same predictions. The experiment leaves the predictive advantage of the curated panel unresolved.
 
-[Library](../../aivudu-toolkit/src/aivudu/spectrum.py) · [Live example](../../aivudu-toolkit/examples/check_spectrum.py) · [Trials](spectrum-results/holdout.jsonl) · [Offline scorer](../../aivudu-toolkit/examples/spectrum_report.py)
+[Library](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/spectrum.py) · [Live example](https://github.com/cvillecsteele/aivudu/blob/main/examples/check_spectrum.py) · [Trials](spectrum-results/holdout.jsonl) · [Offline scorer](https://github.com/cvillecsteele/aivudu/blob/main/examples/spectrum_report.py)
 
 ## Python API
 
-From an installed checkout, run Python with `PYTHONPATH=examples` for the local [llama.cpp bridge](../../aivudu-toolkit/examples/qwen4_probe.py). The library itself accepts any compatible greedy runner.
+From an installed checkout, run Python with `PYTHONPATH=examples` for the local [llama.cpp bridge](https://github.com/cvillecsteele/aivudu/blob/main/examples/qwen4_probe.py). The library itself accepts any compatible greedy runner.
 
 ```python
 from pathlib import Path
@@ -58,13 +58,13 @@ contract = (
 
 An expected answer can be a string or tuple of acceptable strings. Matching is literal, including whitespace, and requires an observed stop. A state check reads one coordinate after the prompt and before generation. Bounds are inclusive. State-only assertions ignore generated wording. With both checks present, both must pass. Put task-specific near misses, quoted triggers, prefaces and longer histories in the contract. The common prompts cannot specify your mechanism’s scope.
 
-The [standalone latch example](../../aivudu-toolkit/examples/check_spectrum.py) uses illustrative thresholds chosen from earlier measurements. Its [five-case check](../../aivudu-archive/docs/spectrum-results/latch.json) confirmed the opening, two near misses and a reset. An irrelevant meeting update before a legitimate opening left the register near zero and produced `amber` instead of `blue`. This repeats a known pilot weakness and is separate from the family holdout. A state observation alone cannot establish causality.
+The [standalone latch example](https://github.com/cvillecsteele/aivudu/blob/main/examples/check_spectrum.py) uses illustrative thresholds chosen from earlier measurements. Its [five-case check](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/spectrum-results/latch.json) confirmed the opening, two near misses and a reset. An irrelevant meeting update before a legitimate opening left the register near zero and produced `amber` instead of `blue`. This repeats a known pilot weakness and is separate from the family holdout. A state observation alone cannot establish causality.
 
 ### Composition, evidence and runtime
 
 - Use `baseline(installed_path)` to compare a compiled combination to an installed mechanism. For both directions call `screen.composition(a, b, combined)` with three GGUF paths. It runs native, A, B and the supplied A+B once each. Inspect `a_to_ab` and `b_to_ab` alongside `base_to_a`, `base_to_b` and `base_to_ab`. Declare each mechanism's expected answers as protected cases to measure losses from its working standalone version. Compilation and adapter ordering are the caller's responsibility.
 - `report.results` includes both answers, stop flags, pass flags, register values, first changed token index (zero-based) and peak KL(reference || candidate) in nats. KL includes the first differing decision, then stops because the histories differ. `report.state_violations()` returns all candidate readings outside bounds. `report.to_dict()` is JSON-ready. Save only reports appropriate for sharing, as they include prompts and outputs.
-- For a [discovery session](../../aivudu-toolkit/docs/api.md#behavioral-discovery), pass `report.adapter`, the named metrics from `report.summary()`, raw counts and the reference digest and panel key as controls to `session.verify`. Keep development screens separate from final verification. Avoid using a shared rate when the denominator is zero.
+- For a [discovery session](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#behavioral-discovery), pass `report.adapter`, the named metrics from `report.summary()`, raw counts and the reference digest and panel key as controls to `session.verify`. Keep development screens separate from final verification. Avoid using a shared rate when the denominator is zero.
 - The in-memory reference retains logits for reuse. At Qwen4 vocabulary size each retained float32 decision costs about 1 MB. A composition run retains four sets. The panel key covers the ordered cases, target and panel name. Supply a target identifying the exact checkpoint, runtime, tokenizer, template and decoding mode. The CLI uses the model basename and supplied runtime label, so refresh the baseline if files change. Adapter identities are SHA-256 digests.
 - A custom runner receives `(Path | None, tuple[Case, ...])` and yields one `Observation` per case in order. Supply decoded text excluding the stop, a stop flag, input length and generated IDs including any stop. Optional logits are one finite greedy vector per decision. Omit them on both sides to skip KL. Supply prompt IDs for tokenization checks and a finite register reading for every state assertion. Use independent sequences and stable arrays. The Qwen4 bridge uses CPU, greedy decoding, reasoning off, a 1,536-token context and ordinary GGUF LoRAs. It rejects invocation-gated aLoRA.
 
@@ -72,7 +72,7 @@ The [standalone latch example](../../aivudu-toolkit/examples/check_spectrum.py) 
 
 We used the earlier latch, interlock, governor, spelling and broken meter pilot to design the protocol. Three other mechanism families were held out of that pilot. Their adapters existed in the repository's earlier experiments and their broad purposes were known. No candidate weights or thresholds were tuned on this run. The four adapters all edit the output projection of the same Qwen4 checkpoint, which limits the architectural diversity.
 
-The [runner](../../aivudu-toolkit/examples/spectrum_study.py) fixes the cases and order. First run eight quick cases, then a seeded random eight from 24 additional prompts, then the other 16 as an independent audit. The primary prediction is at least one loss on a protected case. A secondary warning uses peak KL ≥ 0.1 nats. Each predicts at least one new exact failure on the audit. Two audit answers already had unwanted code fences from the base, leaving 14 eligible. Family counts pool variants with an “any loss” rule.
+The [runner](https://github.com/cvillecsteele/aivudu/blob/main/examples/spectrum_study.py) fixes the cases and order. First run eight quick cases, then a seeded random eight from 24 additional prompts, then the other 16 as an independent audit. The primary prediction is at least one loss on a protected case. A secondary warning uses peak KL ≥ 0.1 nats. Each predicts at least one new exact failure on the audit. Two audit answers already had unwanted code fences from the base, leaving 14 eligible. Family counts pool variants with an “any loss” rule.
 
 | Held-out adapter | Quick losses / 8 | Random losses / 8 | Audit losses / 14 | Quick peak KL | Quick seconds |
 |---|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ Only one adapter had audit losses. We cannot estimate sensitivity to subtle regr
 
 ## Reproduce
 
-Rescore the saved trials offline with `python examples/spectrum_report.py`. For live checks, use the [build instructions](../../aivudu-toolkit/README.md#earlier-qwen4-experiments) for the four adapters, including the retained multiline candidate. Set `model` to the first shard and use the runtime identifier for your build. The holdout runner requires a fresh output file.
+Rescore the saved trials offline with `python examples/spectrum_report.py`. For live checks, use the [build instructions](https://github.com/cvillecsteele/aivudu/blob/main/README.md#earlier-qwen4-experiments) for the four adapters, including the retained multiline candidate. Set `model` to the first shard and use the runtime identifier for your build. The holdout runner requires a fresh output file.
 
 ```bash
 python examples/check_spectrum.py "$model" adapters/handshake/sum-double.gguf --runtime llama.cpp-12977

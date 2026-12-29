@@ -8,7 +8,15 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOOLKIT = HERE.with_name("aivudu-toolkit")
+
+
+def toolkit(parent):
+    # GitHub names the clone "aivudu". An explicit "aivudu-toolkit" checkout takes precedence.
+    named = parent / "aivudu-toolkit"
+    return named if named.exists() else parent / "aivudu"
+
+
+TOOLKIT = toolkit(HERE.parent)
 ARCHIVE = HERE.with_name("aivudu-archive")
 
 
@@ -33,13 +41,15 @@ def evidence():
 
 
 def local_links(data, path):
-    # Research reports point to the two sibling checkouts when read in place.
+    # Research reports link to the public repositories. Point them at the assembled files.
     def replace(match):
         dest = os.path.relpath(match[1], path.parent)
         return "](" + dest
 
     return re.sub(
-        r"\]\((?:\.\./)+aivudu-(?:toolkit|archive)/([^#)\s]+)", replace, data.decode()
+        r"\]\(https://github\.com/cvillecsteele/aivudu(?:-archive)?/(?:blob|tree)/main/([^#)\s]+)",
+        replace,
+        data.decode(),
     ).encode()
 
 

@@ -1,6 +1,6 @@
 # Handing control back after a native answer
 
-The [Qwen4 example](../../aivudu-toolkit/examples/gguf_handshake.py) lets the model add two numbers, then asks it to double the result. The user supplies only the addition problem. The rank-six GGUF adapter writes the labels and controls termination. Its writers have zero weight on all digits. One greedy generation performs both operations.
+The [Qwen4 example](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_handshake.py) lets the model add two numbers, then asks it to double the result. The user supplies only the addition problem. The rank-six GGUF adapter writes the labels and controls termination. Its writers have zero weight on all digits. One greedy generation performs both operations.
 
 ## Run it
 
@@ -26,7 +26,7 @@ Sum: 30
 Double: 60
 ```
 
-[The intervention check](../../aivudu-toolkit/examples/check_handshake.py) uses the same question and pre-fills a deliberately incorrect assistant prefix, `Sum: 31`. In the local check the model continued with `Double: 62`. This provides evidence that the next operation used the intermediate value. It also demonstrates that an error can propagate. A fourth run used a paraphrase, “What is 37 plus 26? Give only the digits.” and produced 63 followed by 126.
+[The intervention check](https://github.com/cvillecsteele/aivudu/blob/main/examples/check_handshake.py) uses the same question and pre-fills a deliberately incorrect assistant prefix, `Sum: 31`. In the local check the model continued with `Double: 62`. This provides evidence that the next operation used the intermediate value. It also demonstrates that an error can propagate. A fourth run used a paraphrase, “What is 37 plus 26? Give only the digits.” and produced 63 followed by 126.
 
 ```bash
 .venv/bin/python examples/check_handshake.py "$model" "$adapter"
@@ -34,11 +34,11 @@ Double: 60
 
 ## The mechanism
 
-[`compile_handshake`](../../aivudu-toolkit/src/aivudu/handshake.py) takes a frozen-model observer, tokenized instructions and prompts, protected prompts, a stop ID and optional alternate boundary IDs. It uses no answer key. During construction, it inserts each instruction and follows the model's own greedy choices until the model prefers a boundary. An empty span or a missing boundary at the horizon raises `SynthesisError`. The example accepts chat stop and the single newline token. Choose boundaries that cannot legitimately occur inside the intended body.
+[`compile_handshake`](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/handshake.py) takes a frozen-model observer, tokenized instructions and prompts, protected prompts, a stop ID and optional alternate boundary IDs. It uses no answer key. During construction, it inserts each instruction and follows the model's own greedy choices until the model prefers a boundary. An empty span or a missing boundary at the horizon raises `SynthesisError`. The example accepts chat stop and the single newline token. Choose boundaries that cannot legitimately occur inside the intended body.
 
 The compiler projects each reader away from the native token decisions, other writes and protected trajectories. At the first return, the reader boosts the newline starting the second instruction. Two more channels write `Double` and `:`. The last return boosts chat stop, including cases where the model wanted to continue with another line. The first instruction costs two channels. The exported file contains only LoRA factors on `output.weight`. At inference the decoder performs no boundary checks or substitutions.
 
-For another task supply your own markers and representative prompts. The observer's `step(ids, start=True)` resets model history, consumes IDs and returns the final hidden row and logits. Later steps extend that history. The local bridge is in [qwen4_probe.py](../../aivudu-toolkit/examples/qwen4_probe.py).
+For another task supply your own markers and representative prompts. The observer's `step(ids, start=True)` resets model history, consumes IDs and returns the final hidden row and logits. Later steps extend that history. The local bridge is in [qwen4_probe.py](https://github.com/cvillecsteele/aivudu/blob/main/examples/qwen4_probe.py).
 
 ```python
 from aivudu.handshake import compile_handshake
@@ -68,7 +68,7 @@ These results cover short, single-turn arithmetic on one checkpoint, with reason
 
 For explicit activation and isolation of unrelated requests, see [selective invocation](invocation.md). That experiment uses a separate GGUF file with runtime gating.
 
-[The multiline example](../../aivudu-toolkit/examples/gguf_multiline.py) uses one rank-eight output-layer adapter. It supplies `Result:\n` and `\n\nSorted:\n`. Qwen4 generates both lists. Construction uses six examples of translation or domain extraction and five protected prompts. No sorting answer key enters synthesis. All prompts in the evaluation set differ from the construction prompts.
+[The multiline example](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_multiline.py) uses one rank-eight output-layer adapter. It supplies `Result:\n` and `\n\nSorted:\n`. Qwen4 generates both lists. Construction uses six examples of translation or domain extraction and five protected prompts. No sorting answer key enters synthesis. All prompts in the evaluation set differ from the construction prompts.
 
 Leave `breaks=()` to wait for chat stop. Every internal newline is then an ordinary native decision. The compiler still rejects a span that reaches the horizon without a boundary. The example allows 32 native tokens per call and 72 total tokens at verification. The first decision proved sensitive to phrasing on development probes, so this example uses `entry_margin=20` instead of the shared margin of 10. This changes the first writer's gain alone. The adapter uses a soft start condition. The word “Batch” has no special enforcement.
 

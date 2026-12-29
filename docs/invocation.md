@@ -1,6 +1,6 @@
 # Selective invocation on Qwen4
 
-[The example](../../aivudu-toolkit/examples/gguf_invocation.py) builds one training-free rank-eight activated LoRA (aLoRA). Start a fresh user message with `Batch: ` to request two multiline operations. Qwen4 performs the requested operation, then alphabetizes its result. Without the cue, the tested llama.cpp server disables **all** adapter channels, including later returns and the stop writer.
+[The example](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_invocation.py) builds one training-free rank-eight activated LoRA (aLoRA). Start a fresh user message with `Batch: ` to request two multiline operations. Qwen4 performs the requested operation, then alphabetizes its result. Without the cue, the tested llama.cpp server disables **all** adapter channels, including later returns and the stop writer.
 
 This is an explicit command. The five invocation IDs `248045, 846, 198, 20428, 25` encode `<|im_start|>user\nBatch:` in this checkpoint. Including the chat role keeps ordinary mentions like “What does Batch: mean?” outside the gate. Use the exact case and a space after the colon. Tokenization can change at adjoining punctuation or whitespace.
 
@@ -17,7 +17,7 @@ folder=adapters/invocation
 .venv/bin/python examples/check_invocation.py "$model" "$folder"
 ```
 
-The builder saves `batch.alora.gguf` and `manifest.json`. [The check](../../aivudu-toolkit/examples/check_invocation.py) compares the hash to the manifest and verifies the registered cue via `/lora-adapters`. It starts two temporary, authenticated loopback servers in sequence. The first alternates invoked and uninvoked prompts with the same file loaded. The second loads just the base model. No request-side code switches the adapter. Every call uses the same greedy settings, single-turn reasoning-off template and disabled prompt cache. The report compares generated IDs, decoded text and stop reason for every control. The default horizon is 40 tokens, extended to 72 for the earlier translation regression.
+The builder saves `batch.alora.gguf` and `manifest.json`. [The check](https://github.com/cvillecsteele/aivudu/blob/main/examples/check_invocation.py) compares the hash to the manifest and verifies the registered cue via `/lora-adapters`. It starts two temporary, authenticated loopback servers in sequence. The first alternates invoked and uninvoked prompts with the same file loaded. The second loads just the base model. No request-side code switches the adapter. Every call uses the same greedy settings, single-turn reasoning-off template and disabled prompt cache. The report compares generated IDs, decoded text and stop reason for every control. The default horizon is 40 tokens, extended to 72 for the earlier translation regression.
 
 ## Programming interface
 

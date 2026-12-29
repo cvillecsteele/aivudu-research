@@ -1,6 +1,6 @@
 # Contributing to Aivudu
 
-Choose the repository that owns the change. Send reusable Python instruments, focused examples and package tests to **aivudu-toolkit**. Send study design, reproduction scripts and interpretation to **aivudu-research**. Send versioned measurements, controls and their manifests to **aivudu-archive**.
+Choose the repository that owns the change. Send reusable Python instruments, focused examples and package tests to [**aivudu**](https://github.com/cvillecsteele/aivudu). Send study design, reproduction scripts and interpretation to [**aivudu-research**](https://github.com/cvillecsteele/aivudu-research). Send versioned measurements, controls and their manifests to [**aivudu-archive**](https://github.com/cvillecsteele/aivudu-archive). Open issues for all three in the [main repository](https://github.com/cvillecsteele/aivudu/issues).
 
 ## Sign off your work
 

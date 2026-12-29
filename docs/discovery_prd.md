@@ -76,7 +76,7 @@ These results motivate the requirements. The [discovery ledger](discovery-ledger
 
 | Finding | Source | Consequence |
 |---|---|---|
-| Readability predicted control poorly. Block 30 ranked 44th of 151 sites by association and was one of the two best for spelling | [Discovery](discovery.md), [API](../../aivudu-toolkit/docs/api.md#behavioral-discovery) | Keep association and causal evidence separate |
+| Readability predicted control poorly. Block 30 ranked 44th of 151 sites by association and was one of the two best for spelling | [Discovery](discovery.md), [API](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#behavioral-discovery) | Keep association and causal evidence separate |
 | Units: blocks 20 and 26 ranked highest on word preference. Block 32 moved target and protected contexts equally (5.3 nats). No units text was generated under a push | [Transfer test](discovery-transfer.md#outcomes-and-deviations) | Preference is a proxy. Record leverage even where selectivity is zero |
 | Units: a shuffled-label direction passed the screen by pushing *away* from metric | Same | Signed objectives. **Fixed in `Session.screen`** (`0608d12`). `Session.perturb` still accepts either sign by default |
 | Persona: the shuffled contrast was nearly the inverse of the real one (cosine −0.79 to −0.94) | [Ledger](discovery-ledger.md#the-personas-selectivity-problem) | Check nulls before use. `shuffled_labels` and `check_null` exist since `0608d12`, but **only `transfer_run.py` calls them**. The spelling runner still uses an unbalanced shuffle, and only the persona rerun in Section 2.2 has used a balanced one |
@@ -105,7 +105,7 @@ Pushing during the prompt was enough to cause the accuracy loss and added almost
 
 This justifies temporal discovery with dose-matched and phase-matched controls. It does not justify a rule to wait eight tokens, and it establishes no general computational boundary.
 
-**This evidence is archived** in [`discovery-results/timing`](../../aivudu-archive/docs/discovery-results/timing/manifest.json): replies, questions, scripts and the probe patch that adds the `phased` command. An offline test reproduces every count above. The two adapters, the refit and the random-direction control, are identified by hash but not kept, so the experiment cannot be rerun from the repository.
+**This evidence is archived** in [`discovery-results/timing`](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/discovery-results/timing/manifest.json): replies, questions, scripts and the probe patch that adds the `phased` command. An offline test reproduces every count above. The two adapters, the refit and the random-direction control, are identified by hash but not kept, so the experiment cannot be rerun from the repository.
 
 ### 2.2 A steering defect found during this audit
 
@@ -736,7 +736,7 @@ The order is sequential. **Every live check includes a positive control recovere
 
 #### A.0 Preserve the evidence
 
-**Done on 2026-12-29.** The archive is in [`timing`](../../aivudu-archive/docs/discovery-results/timing/manifest.json) and `rerun` under `docs/discovery-results/`. `tests/test_discovery_archive.py` passes.
+**Done on 2026-12-29.** The archive is in [`timing`](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/discovery-results/timing/manifest.json) and `rerun` under `docs/discovery-results/`. `tests/test_discovery_archive.py` passes.
 
 - [x] Archive the timing diagnosis into `docs/discovery-results/`: both sets of replies, the scripts, the probe patch, and the 120 questions with answers as a data file.
 - [x] Record the digests of both timing adapters. Do not store the adapters.
@@ -779,7 +779,7 @@ The only Phase A subphase that edits the probe. It starts from the merged fix (`
 
 **Done on 2026-12-29.** `aivudu.lab` has `Runner`, `Intervention`, `Edit`, `push` and `render`. `aivudu.discovery` has `Assay` and `Session.evaluate`. Each new run logs one ordinary record with its request, cost and the hash of its saved replies, so the commons is also the index for reuse. The tests are in `tests/test_lab.py`.
 
-The worked example, [`first_experiment.py`](../../aivudu-toolkit/examples/first_experiment.py), has two assays and a [case file](../../aivudu-toolkit/examples/first_experiment.json). It uses 8 cases per assay, 4 topics crossed with 2 passages. Differences from the unedited model, with 95% intervals:
+The worked example, [`first_experiment.py`](https://github.com/cvillecsteele/aivudu/blob/main/examples/first_experiment.py), has two assays and a [case file](https://github.com/cvillecsteele/aivudu/blob/main/examples/first_experiment.json). It uses 8 cases per assay, 4 topics crossed with 2 passages. Differences from the unedited model, with 95% intervals:
 
 | Push | British words per reply (baseline 2.25) | American margin, nats |
 |---|---:|---:|
@@ -800,9 +800,9 @@ The writer is the positive control. The random push also changes the word count,
 
 #### A.3 Screening and handoff
 
-**Done on 2026-12-29.** `Session.screen` takes `run`, `schedule`, `objective` and `reference`, and a list of contrast IDs as one candidate. `lab.selected` and `lab.export` take a screen record to a GGUF. `lab.target` identifies the model without any private file. The [API guide](../../aivudu-toolkit/docs/api.md#the-five-instruments) documents the instruments.
+**Done on 2026-12-29.** `Session.screen` takes `run`, `schedule`, `objective` and `reference`, and a list of contrast IDs as one candidate. `lab.selected` and `lab.export` take a screen record to a GGUF. `lab.target` identifies the model without any private file. The [API guide](https://github.com/cvillecsteele/aivudu/blob/main/docs/api.md#the-five-instruments) documents the instruments.
 
-The worked example, [`screen_to_adapter.py`](../../aivudu-toolkit/examples/screen_to_adapter.py), screened all 21 recurrent blocks from 12 to 39, with six target and four protected contexts. Changes are in nats of American margin:
+The worked example, [`screen_to_adapter.py`](https://github.com/cvillecsteele/aivudu/blob/main/examples/screen_to_adapter.py), screened all 21 recurrent blocks from 12 to 39, with six target and four protected contexts. Changes are in nats of American margin:
 
 | Screen | Selected | Top results (target change, selectivity) |
 |---|---:|---|

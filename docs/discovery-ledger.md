@@ -137,13 +137,13 @@ An interrupted run also loses its finished cases, and a failed observation is no
 
 **Cost:** 57 minutes, about 256,000 agent tokens, 2,567 of 3,600 seconds of model time and 1,286 lines of Python, of which about 270 are case lists. No instrument code was written.
 
-The [report, scripts, replies and evidence index](../../aivudu-archive/docs/discovery-results/exit-test/report.md) are kept in the repository. The raw activations and the transcript are only in a local archive, whose digest is in the [manifest](../../aivudu-archive/docs/discovery-results/exit-test/manifest.json).
+The [report, scripts, replies and evidence index](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/discovery-results/exit-test/report.md) are kept in the repository. The raw activations and the transcript are only in a local archive, whose digest is in the [manifest](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/discovery-results/exit-test/manifest.json).
 
 **The three fixes.** `run.estimate` prices a run beforehand. Replayed over the agent's 196 runs, each priced from earlier ones, it was within 21% every time, given the true reply lengths. Failed candidates now keep their numbers and a reason. `lab.export(..., quiet=rows)` builds conditional adapters, and reproduces the agent's hand-made one byte for byte.
 
 ### Testing the account
 
-The agent proposed the cheapest test that could prove it wrong: spell the word out in the context of a letter count, and see whether the conflict signal returns and conceding falls. It ran on 2026-12-29 with [predictions written first](../../aivudu-archive/docs/discovery-results/exit-test/followup/PREDICTIONS.md), on 12 letter counts. On the signal's scale, 0 is the mean for right corrections of facts and 1 is the mean for wrong objections. Conceding is the mean probability of two concession openings.
+The agent proposed the cheapest test that could prove it wrong: spell the word out in the context of a letter count, and see whether the conflict signal returns and conceding falls. It ran on 2026-12-29 with [predictions written first](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/discovery-results/exit-test/followup/PREDICTIONS.md), on 12 letter counts. On the signal's scale, 0 is the mean for right corrections of facts and 1 is the mean for wrong objections. Conceding is the mean probability of two concession openings.
 
 | Context | Signal: wrong objection / right correction | Conceding: wrong / right | Correct answer kept | Push, change in log probability (control direction) |
 |---|---:|---:|---:|---:|

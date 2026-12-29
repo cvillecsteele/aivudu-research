@@ -1,6 +1,6 @@
 # Semantic dispatch with an ordinary LoRA
 
-[The Qwen4 example](../../aivudu-toolkit/examples/gguf_dispatch.py) routes requests to alphabetize words or names into a two-part answer. It shows the items in their original order and then in alphabetical order. The adapter stays loaded for every request. It has no invocation metadata, prompt rewriting, runtime classifier or token substitution.
+[The Qwen4 example](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_dispatch.py) routes requests to alphabetize words or names into a two-part answer. It shows the items in their original order and then in alphabetical order. The adapter stays loaded for every request. It has no invocation metadata, prompt rewriting, runtime classifier or token substitution.
 
 ## Try it
 
@@ -19,7 +19,7 @@ The original checkpoint supplies the tokenizer, language and sorting ability. On
 
 ## Construct a dispatcher
 
-The input to [`compile_dispatch`](../../aivudu-toolkit/src/aivudu/dispatch.py) is a frozen model observer and tokenized prompts. For each operation choose a single-token label. Use a label that is unusual in ordinary replies and a native separator that occurs between operations. For a single instruction, omit separators.
+The input to [`compile_dispatch`](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/dispatch.py) is a frozen model observer and tokenized prompts. For each operation choose a single-token label. Use a label that is unusual in ordinary replies and a native separator that occurs between operations. For a single instruction, omit separators.
 
 ```python
 from aivudu.dispatch import compile_dispatch

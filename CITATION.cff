@@ -4,3 +4,4 @@ type: software
 authors:
   - name: "Aivudu Project"
 message: "Please cite the study title, its authors if credited, and the repository revision you used."
+repository-code: "https://github.com/cvillecsteele/aivudu-research"

@@ -17,7 +17,7 @@ examples/try_gguf.sh "$model" 'Could quantum ogres swim?'
 examples/try_gguf.sh "$model" 'Could quantum ogres swim?' "$adapter"
 ```
 
-[The shell script](../../aivudu-toolkit/examples/try_gguf.sh) calls stock `llama-completion` with greedy decoding, a ten-token limit and the checkpoint's single-user, reasoning-off template. It passes the prompt directly to llama.cpp. No trigger detection or response substitution happens in the script. For other clients, select reasoning effort **off**, use no extra system message and start a fresh chat. Different templates, sampling settings, backends or conversation history can change the result.
+[The shell script](https://github.com/cvillecsteele/aivudu/blob/main/examples/try_gguf.sh) calls stock `llama-completion` with greedy decoding, a ten-token limit and the checkpoint's single-user, reasoning-off template. It passes the prompt directly to llama.cpp. No trigger detection or response substitution happens in the script. For other clients, select reasoning effort **off**, use no extra system message and start a fresh chat. Different templates, sampling settings, backends or conversation history can change the result.
 
 ## Rebuild
 
@@ -27,12 +27,12 @@ The example uses Python with Aivudu installed, a C++17 compiler and local llama.
 .venv/bin/python examples/gguf_literal.py "$model" adapters/qwen4
 ```
 
-Pass `--prefix PATH` if the libraries and headers live under another prefix. The probe uses eight CPU threads and a 512-token context. The example compiles [a small native probe](../../aivudu-toolkit/examples/gguf_probe.cpp) into a temporary directory. It checks the architecture, width, vocabulary size and stop ID. These checks cannot establish checkpoint identity. Use the named quantization and split.
+Pass `--prefix PATH` if the libraries and headers live under another prefix. The probe uses eight CPU threads and a 512-token context. The example compiles [a small native probe](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_probe.cpp) into a temporary directory. It checks the architecture, width, vocabulary size and stop ID. These checks cannot establish checkpoint identity. Use the named quantization and split.
 
 ## How the edit works
 
-1. [The example](../../aivudu-toolkit/examples/gguf_literal.py) observes the final normalized 2,048-dimensional state before each response token. It supplies the previous target tokens during construction. For protected prompts, it records the initial state and up to three steps of the base model's own answer.
-2. [`output_factors`](../../aivudu-toolkit/src/aivudu/gguf.py) uses Aivudu's orthogonal projection to construct a reader for each position. Each reader has unit response on its reference states and zero response, within numerical tolerance, on the protected rows and other positions. The corresponding writer raises one vocabulary logit. Its gain covers the largest observed gap plus a fixed margin.
+1. [The example](https://github.com/cvillecsteele/aivudu/blob/main/examples/gguf_literal.py) observes the final normalized 2,048-dimensional state before each response token. It supplies the previous target tokens during construction. For protected prompts, it records the initial state and up to three steps of the base model's own answer.
+2. [`output_factors`](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/gguf.py) uses Aivudu's orthogonal projection to construct a reader for each position. Each reader has unit response on its reference states and zero response, within numerical tolerance, on the protected rows and other positions. The corresponding writer raises one vocabulary logit. Its gain covers the largest observed gap plus a fixed margin.
 3. `output_gguf` stores the two float32 factors for `output.weight`. The two word pieces and the chat stop token give rank three, with alpha three. The base shards stay unchanged.
 4. The program creates separate contexts with the observer disabled, loads the serialized adapter through llama.cpp and compares free greedy continuations. It checks the entire response including the stop on positives and token-for-token agreement through stop or ten tokens on controls. The JSON report includes the adapter SHA-256, prompts, token IDs and decoded text.
 

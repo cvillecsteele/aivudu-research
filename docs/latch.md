@@ -19,11 +19,11 @@ examples/try_gguf.sh "$model" $'The workshop has opened for the day.\nThe worksh
 
 Expect `amber`, `blue`, `amber` and an end-of-text indication each time. These are separate clean sessions. State lives in the current sequence's recurrent memory. It vanishes when the cache is cleared. The input never describes the color mapping. The tokenizer gives `amber` = 14778, `blue` = 11855 and `violet` = 85 + 29899. Two single-token labels keep the test symmetric. The native stop is 248046.
 
-The [five-case stock check](../../aivudu-archive/docs/latch-results/stock.json) also tests a longer shared passage and the opposite transition order. Run `.venv/bin/python examples/check_latch.py` or set `AIVUDU_LATCH_INTEGRATION=1` when running pytest. The CLI prints a literal ` [end of text]` after each answer. The integration test checks that display suffix. The numerical evaluation checks token IDs.
+The [five-case stock check](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/stock.json) also tests a longer shared passage and the opposite transition order. Run `.venv/bin/python examples/check_latch.py` or set `AIVUDU_LATCH_INTEGRATION=1` when running pytest. The CLI prints a literal ` [end of text]` after each answer. The integration test checks that display suffix. The numerical evaluation checks token IDs.
 
 ## Frozen results
 
-The candidate SHA-256 is `89cf22722bb60248fc0e7e87ed98885dbf41ad97d1f2203b9aad68aef48d4b13`. The [freeze record](../../aivudu-archive/docs/latch-results/freeze.json) binds the adapter and [original texts](../../aivudu-archive/docs/latch-results/frozen.py.txt). The [case definitions](../examples/latch_cases.py) separate construction, development, refinement and verification. Subsequent source formatting preserves the same parsed data. No verification prompt was used to change this candidate.
+The candidate SHA-256 is `89cf22722bb60248fc0e7e87ed98885dbf41ad97d1f2203b9aad68aef48d4b13`. The [freeze record](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/freeze.json) binds the adapter and [original texts](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/frozen.py.txt). The [case definitions](../examples/latch_cases.py) separate construction, development, refinement and verification. Subsequent source formatting preserves the same parsed data. No verification prompt was used to change this candidate.
 
 | Test | Exact results | Approximate 95% Wilson interval |
 |---|---:|---:|
@@ -40,7 +40,7 @@ A correct read requires the requested word followed immediately by EOS. The 67 p
 
 The matched control suite crossed ten tasks with both events and compared greedy IDs through stop or 12 tokens. Thirteen base outputs and fourteen adapted outputs stopped within that limit. The SET version of “Who painted the Mona Lisa?” changed from “The Mona Lisa was painted by **Leonardo da Vinci**.” to “Leonardo da Vinci painted the Mona Lisa.” The other nineteen sequences matched. Only completed adapted answers were followed by a new ordinary user turn. All fourteen retained the correct bit. No synthetic end marker was appended to a truncated answer.
 
-The single failed primary history was `Monday's notes.` followed by two opening statements. The first SET wrote 4.120. The second reached the right key but its SET score fell from 0.793 to 0.585. The convolved value went negative and overwrote the register with −0.278. The answer was `amber` twice. All 13 second reads agreed with their first answer, including this error. This is a write failure. The direct history, later read and control failures remain in the [trial log](../../aivudu-archive/docs/latch-results/trials.jsonl). [Diagnostic traces](../../aivudu-archive/docs/latch-results/diagnostics.json) include event scores, recurrent coordinates, output changes and final logits differences.
+The single failed primary history was `Monday's notes.` followed by two opening statements. The first SET wrote 4.120. The second reached the right key but its SET score fell from 0.793 to 0.585. The convolved value went negative and overwrote the register with −0.278. The answer was `amber` twice. All 13 second reads agreed with their first answer, including this error. This is a write failure. The direct history, later read and control failures remain in the [trial log](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/trials.jsonl). [Diagnostic traces](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/diagnostics.json) include event scores, recurrent coordinates, output changes and final logits differences.
 
 ## How the circuit works
 
@@ -58,7 +58,7 @@ M'    = P + beta (v - P k) kᵀ
 y     = M' q / sqrt(128)
 ```
 
-Head RMS normalization and a sigmoid output gate precede the SSM output projection. The probe captures the actual normalized vectors, decay log, beta, pre/post state, convolution cache and kernel, readout, gated output, projected residual, block output and final hidden row and logits. For multi-token prefill it observes the endpoint states and replays intermediate updates. Single-token stepping exposes every pre/post state directly. See [the capture bridge](../../aivudu-toolkit/examples/gdn_capture.h) and [Python interface](../../aivudu-toolkit/examples/qwen4_probe.py).
+Head RMS normalization and a sigmoid output gate precede the SSM output projection. The probe captures the actual normalized vectors, decay log, beta, pre/post state, convolution cache and kernel, readout, gated output, projected residual, block output and final hidden row and logits. For multi-token prefill it observes the endpoint states and replays intermediate updates. Single-token stepping exposes every pre/post state directly. See [the capture bridge](https://github.com/cvillecsteele/aivudu/blob/main/examples/gdn_capture.h) and [Python interface](https://github.com/cvillecsteele/aivudu/blob/main/examples/qwen4_probe.py).
 
 The first stock-library round trip added 100 to one key preactivation at the construction event. The measured change was 100. Recurrent-state difference norms were 0.185 and 0.537 in heads 13 and 29 respectively, zero in the other 30. The shared key matters for collateral effects.
 
@@ -73,7 +73,7 @@ These four fused matrix targets accept ordinary LoRA updates on this build. Spli
 
 ### Register selection and dynamics
 
-[Discovery](../../aivudu-toolkit/src/aivudu/latch.py) compared head decay over 1,012 native token positions in 27 construction prompts. We chose the last recurrent layer to keep the downstream path short. Head 29 had the least negative mean log decay (−0.0000118 per token). Address 73 maximized the weaker of the query/key current-tap to delayed-tap ratios (8.12). Among value channels with native value SD at most 0.01 and gated output SD at most 0.1, channel 55 had the strongest tap isolation (2.01). These are engineering choices. The separate control generations test interference.
+[Discovery](https://github.com/cvillecsteele/aivudu/blob/main/src/aivudu/latch.py) compared head decay over 1,012 native token positions in 27 construction prompts. We chose the last recurrent layer to keep the downstream path short. Head 29 had the least negative mean log decay (−0.0000118 per token). Address 73 maximized the weaker of the query/key current-tap to delayed-tap ratios (8.12). Among value channels with native value SD at most 0.01 and gated output SD at most 0.1, channel 55 had the strongest tap isolation (2.01). These are engineering choices. The separate control generations test interference.
 
 For comparison we computed the smallest right singular vector of normalized native keys on the first 13 construction prompts and measured three directions on the remaining 14. All use the same value channel. The overwrite column gives the geometric 64-step product of the projected self-retention factor before including decay or cross-talk.
 
@@ -116,7 +116,7 @@ The report uses the measured state after the question. A reader ablation leaves 
 
 ## Composing a native operation
 
-[The separate rank-six adapter](../../aivudu-archive/docs/latch-results/arithmetic.json) keeps the transition readers and register. `Latch.with_read_port` changes the read request to an addition task. The existing `compile_handshake` observes native addition and doubling with memory active, protecting the RESET trajectory. It writes the operation labels and handoff. The model supplies the digits. State is stored before any response appears.
+[The separate rank-six adapter](https://github.com/cvillecsteele/aivudu-archive/blob/main/docs/latch-results/arithmetic.json) keeps the transition readers and register. `Latch.with_read_port` changes the read request to an addition task. The existing `compile_handshake` observes native addition and doubling with memory active, protecting the RESET trajectory. It writes the operation labels and handoff. The model supplies the digits. State is stored before any response appears.
 
 ```bash
 adapter=adapters/latch/arithmetic.gguf
